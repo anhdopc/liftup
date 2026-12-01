@@ -38,8 +38,13 @@ module.exports = {
   },
   networks: {
     arcTestnet: {
-      url: 'https://rpc.testnet.arc.network',
+      url: 'https://rpc.testnet.arc.io',
       chainId: 5042002,
+      accounts: PK ? [PK] : [],
+    },
+    arcMainnet: {
+      url: 'https://rpc.mainnet.arc.io',
+      chainId: 5042,
       accounts: PK ? [PK] : [],
     },
     hardhat: { chainId: 31337 },
