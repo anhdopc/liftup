@@ -8,19 +8,18 @@ import { Banknote, Megaphone, Sparkles, ArrowDown } from 'lucide-react';
  *
  *               100% of swap fees
  *                       │
- *                   Treasury
+ *                   LiftEngine
  *              ┌─────────┴─────────┐
  *           10%                   90%
- *      Growth & mkt            Reward pools
+ *      Growth & mkt            Reward buckets
  *                          ┌──────┼───────┬───────┐
  *                       Daily  Weekly  Monthly  Bonus
  *                       31.5%  31.5%   22.5%    4.5%
  *
  * Level 2 + Level 3 numbers are percentages of TOTAL fees so they line up
- * with the contract's hardcoded constants (10 / 31.5 / 31.5 / 22.5 / 4.5).
- * Level 4 (60/40 swap/LP) and Level 5 (50/50 pro-rata/lottery inside LP)
- * are % of the parent pool — they are properties of each daily/weekly/
- * monthly bucket, not of total fees.
+ * with LiftEngine's constants (10 / 31.5 / 31.5 / 22.5 / 4.5). Level 4
+ * (60/40 trader/LP) is % of each cadence bucket; Level 5 shows the three
+ * LP sub-buckets as % of total fees (12.6 / 12.6 / 9.0).
  */
 export function FeeFlow() {
   return (
@@ -61,22 +60,22 @@ export function FeeFlow() {
             />
           </Row>
 
-          <Arrow label="Split into 3 reward pools + bonus reserve" />
+          <Arrow label="Split into 3 reward buckets + bonus reserve" />
 
           {/* Level 3: reward pools (% of the 90% bucket) */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <PoolBubble title="Daily pool" value="31.5%" sub="One distribution @ 10:00 UTC · 24 users/day" />
-            <PoolBubble title="Weekly pool" value="31.5%" sub="7 users every week" />
-            <PoolBubble title="Monthly pool" value="22.5%" sub="5 users every month" />
+            <PoolBubble title="Daily bucket" value="31.5%" sub="Instant trader cashback + daily LP yield" />
+            <PoolBubble title="Weekly bucket" value="31.5%" sub="Credited Monday 10:00 UTC" />
+            <PoolBubble title="Monthly bucket" value="22.5%" sub="Credited 1st of month 10:00 UTC" />
             <PoolBubble
               title="Bonus reserve"
               value="4.5%"
-              sub="Folded into growth wallet for now — reactivates when a community event launches."
+              sub="Held in reserve — no bonus program is active yet."
               muted
             />
           </div>
 
-          <Arrow label="Each pool splits 60 % Swap / 40 % LP" />
+          <Arrow label="Each bucket splits 60 % Trader / 40 % LP" />
 
           {/* Level 4: Trader rewards + LP (further split into 2 streams). */}
           <Row>
@@ -85,28 +84,33 @@ export function FeeFlow() {
               icon={<Banknote size={16} />}
               title="Path 1 · Trader rewards"
               value="60%"
-              sub="Daily 24 recipients · Weekly 7 · Monthly 5. Daily = flat odds. Weekly &amp; monthly = volume-weighted."
+              sub="Instant cashback on every LiftUp Pool swap, plus weekly &amp; monthly bonuses for qualifying traders — pro-rata by volume."
             />
             <Bubble
               tone="violet"
               icon={<Banknote size={16} />}
               title="Path 2 · LP rewards"
               value="40%"
-              sub="Splits in half again: 20% pro-rata steady yield + 20% loyalty-weighted distribution with conviction tier &amp; tenure multipliers — see below."
+              sub="Three LP cadences, each with its own logic — see below."
             />
           </Row>
 
-          {/* Level 5: LP sub-split (pro-rata + loyalty draw). */}
-          <div className="grid grid-cols-2 gap-3">
+          {/* Level 5: LP cadences (% of total fees). */}
+          <div className="grid gap-3 sm:grid-cols-3">
             <PoolBubble
-              title="LP pro-rata"
-              value="20%"
-              sub="Every qualified LP earns by % of pool. No multipliers, no selection."
+              title="LP daily"
+              value="12.6%"
+              sub="Pro-rata by your % of pool. No multipliers."
             />
             <PoolBubble
-              title="LP loyalty distribution"
-              value="20%"
-              sub="24 / 7 / 5 recipients. Conviction tier &times; tenure multipliers (up to 1.95&times;) concentrate here."
+              title="LP weekly"
+              value="12.6%"
+              sub="Pro-rata, weighted toward pools with more swap volume that week."
+            />
+            <PoolBubble
+              title="LP monthly"
+              value="9.0%"
+              sub="Loyalty premium: conviction tier &times; tenure, up to 1.95&times;."
             />
           </div>
         </div>
@@ -125,7 +129,7 @@ function Header() {
       <p className="mt-4 text-ink-muted">
         Every dollar of swap fee is split by a public formula. There is no
         protocol token to inflate, no governance lever to redirect rewards — the
-        math is hard-coded and visible on-chain.
+        bucket split is hard-coded in LiftEngine and visible on-chain.
       </p>
     </div>
   );

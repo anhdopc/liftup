@@ -27,21 +27,22 @@ export function LiquidityHero() {
           </h1>
 
           <p className="mt-6 max-w-2xl text-balance text-base text-ink-muted sm:text-lg">
-            LiftUp turns every swap fee into transparent yield. 100% of the
-            0.05% LP fee skims out of the pool into the on-chain
-            LiftEngine — 10% funds growth, 90% flows back to traders
-            and liquidity providers through three on-chain reward pools.
+            LiftUp turns every swap fee into transparent rewards. 100% of the
+            0.05% LP fee — plus the 10 bps LiftUp fee on Circle App Kit
+            swaps — flows into the on-chain LiftEngine. 10% funds growth;
+            90% is reserved for LiftUp Pool traders and liquidity providers,
+            credited to your wallet and claimable any time.
           </p>
 
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
             <Link href="/swap">
               <GradientButton rightIcon={<ArrowUpRight size={16} />}>
-                Start swapping to earn
+                Start swapping
               </GradientButton>
             </Link>
             <Link href="/liquidity">
               <GradientButton variant="outline" leftIcon={<Sparkles size={16} />}>
-                Provide liquidity
+                Explore pools
               </GradientButton>
             </Link>
           </div>

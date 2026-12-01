@@ -351,7 +351,7 @@ function WinnersTable({
   const ranked = rows.filter((r) => r.totalUsd >= 0.0001);
 
   if (loading && ranked.length === 0) {
-    return <LoadingState label="Reading Distributed events…" />;
+    return <LoadingState label="Reading Accrued events…" />;
   }
   if (ranked.length === 0) {
     return (
@@ -415,7 +415,7 @@ function WinnersTable({
           ))}
         </tbody>
       </table>
-      <Footnote text="Top 10 earners all-time by total USDC + EURC received · aggregated from on-chain Distributed events · refreshed every minute." />
+      <Footnote text="Top 10 earners all-time by total USDC + EURC credited · aggregated from on-chain Accrued events · refreshed every minute." />
     </div>
   );
 }

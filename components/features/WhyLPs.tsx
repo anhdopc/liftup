@@ -26,14 +26,14 @@ const PILLARS = [
     icon: Banknote,
     title: 'Real yield from real swap fees',
     desc:
-      '0.05% fee on every swap, 100% skims out of the pool into the on-chain LiftEngine — 10% to growth, 90% back to swappers and LPs through loyalty-weighted reward distributions. Nothing minted, nothing inflated.',
+      '0.05% fee on every swap, 100% skims out of the pool into the on-chain LiftEngine — 10% to growth, 90% back to swappers and LPs through cashback and pro-rata reward buckets. Nothing minted, nothing inflated.',
     badge: '90% to users',
   },
   {
     icon: Sparkles,
     title: 'Loyalty tiers + tenure multipliers',
     desc:
-      'Active swappers earn loyalty weight in daily / weekly / monthly reward distributions. LPs are stratified into conviction tiers — newcomers earn alongside whales, with bonus multipliers that grow the longer your liquidity stays in the pool.',
+      'Swappers earn instant cashback plus weekly and monthly bonuses. LPs are stratified into conviction tiers — newcomers earn alongside whales, and the monthly LP reward grows the longer your liquidity stays in the pool.',
     badge: 'New mechanism',
   },
 ];

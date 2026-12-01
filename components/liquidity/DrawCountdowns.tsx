@@ -4,18 +4,16 @@ import { useEffect, useState } from 'react';
 import { Clock, CalendarDays, CalendarRange } from 'lucide-react';
 
 /**
- * Three countdown cards — Daily / Weekly / Monthly — for the next reward
- * lottery draw. Crons match the GitHub Actions schedule in
- * .github/workflows/reward-*.yml:
+ * Three countdown cards — Daily / Weekly / Monthly — for the next Lift
+ * Engine accrual run (docs/lift-engine-spec.md §3.3):
  *
- *   Daily   : 10:00 UTC every day (one tx, drains dailyYesterday — 24 swap
- *             winners + 24 LP-lottery winners + pro-rata to every qualified LP)
- *   Weekly  : Monday 10:00 UTC (snapshot closes end of Sunday → fire Monday
- *             morning · 7 swap + 7 LP winners, volume-weighted)
- *   Monthly : 1st of month 10:00 UTC (5 swap + 5 LP winners, volume-weighted)
+ *   Daily   : 10:00 UTC every day — LP pro-rata by pool share
+ *             (trader cashback is batched separately every 10 min)
+ *   Weekly  : Monday 10:00 UTC — trader bonus + LP, pro-rata
+ *   Monthly : 1st of month 10:00 UTC — trader bonus + LP loyalty premium
  *
  * Each card shows the time-remaining and a one-line "what happens"
- * blurb so the lottery cadence is legible to a first-time visitor.
+ * blurb so the cadence is legible to a first-time visitor.
  */
 
 interface Draw {
@@ -36,7 +34,7 @@ const DRAWS: Draw[] = [
     icon: Clock,
     tone: 'brand',
     cadence: '10:00 UTC · 1 distribution / day',
-    winners: '24 swap + 24 LP unique users + pro-rata',
+    winners: 'LP yield by pool share · trader cashback every 10 min',
     nextAt: () => {
       const now = new Date();
       const next = new Date(now);
@@ -54,7 +52,7 @@ const DRAWS: Draw[] = [
     icon: CalendarDays,
     tone: 'violet',
     cadence: 'Monday 10:00 UTC',
-    winners: '7 swap + 7 LP unique users',
+    winners: 'Trader bonus + LP rewards, pro-rata to every qualifier',
     nextAt: () => {
       const now = new Date();
       const next = new Date(now);
@@ -76,7 +74,7 @@ const DRAWS: Draw[] = [
     icon: CalendarRange,
     tone: 'gold',
     cadence: '1st of month 10:00 UTC',
-    winners: '5 swap + 5 LP unique users',
+    winners: 'Trader bonus + LP loyalty premium (tier × tenure)',
     nextAt: () => {
       const now = new Date();
       // Try this month's 1st @ 10:00 UTC first — only used if we're on
@@ -131,11 +129,11 @@ export function DrawCountdowns() {
             Next distributions
           </p>
           <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            Cron fires <span className="text-gradient-lift">on schedule</span>, not on demand.
+            Rewards credit <span className="text-gradient-lift">on schedule</span>, not on demand.
           </h2>
           <p className="mt-3 text-sm text-ink-muted">
-            Distributions live on GitHub Actions. Timings are UTC — the same
-            window every visitor sees, regardless of timezone.
+            Every run credits LiftEngine balances you can claim any time.
+            Timings are UTC — the same window every visitor sees.
           </p>
         </div>
 

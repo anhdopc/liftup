@@ -19,7 +19,7 @@ type Pool = {
   icon: typeof Clock;
   tone: 'brand' | 'violet' | 'gold';
   share: string;
-  winners: number;
+  winners: string;
   drawCount: string;
   fairness: string;
   eligibility: string[];
@@ -30,68 +30,61 @@ type Pool = {
 const POOLS: Pool[] = [
   {
     id: 'daily',
-    cadence: 'Daily',
+    cadence: 'Instant cashback',
     icon: Clock,
     tone: 'brand',
-    share: '31.5%',
-    winners: 24,
-    drawCount: '1 distribution @ 10:00 UTC · 24 unique users',
-    fairness:
-      'Flat odds — one entry per qualified wallet. Swapping more does not raise your daily odds.',
+    share: '18.9%',
+    winners: 'Every swap',
+    drawCount: 'Credited in batches every 10 minutes',
+    fairness: 'Linear in volume — about $0.0945 for every $1,000 you swap.',
     eligibility: [
-      'Total swap volume ≥ $100 in the 24h before the 10:00 UTC distribution',
+      'Any swap of $1 or more',
       'USDC / EURC / cirBTC swaps · LiftUp Pool route',
-      'New qualification window starts after each daily distribution',
+      'No further gate',
     ],
-    prizes: [{ place: 'Per user', share: '~4.17% of daily swap bucket' }],
-    note: 'Designed for retail traders. Whether you swap $100 or $100,000, your odds are the same — the daily distribution is where anti-Sybil rules bite hardest.',
+    prizes: [
+      { place: 'Cashback rate', share: '0.00945% of swap volume' },
+      { place: 'Paid from', share: 'Daily bucket · trader side' },
+    ],
+    note: 'Every swap earns something straight away. Because cashback is linear, splitting volume across wallets earns the same total and only costs more gas.',
   },
   {
     id: 'weekly',
-    cadence: 'Weekly',
+    cadence: 'Weekly bonus',
     icon: CalendarDays,
     tone: 'violet',
-    share: '31.5%',
-    winners: 7,
-    drawCount: '1 distribution / week · 7 unique users',
-    fairness:
-      'Odds ∝ your weekly swap volume / total weekly swap volume. Higher volume = higher odds.',
+    share: '18.9%',
+    winners: 'All qualifiers',
+    drawCount: 'Credited every Monday 10:00 UTC',
+    fairness: 'Pro-rata by your 7-day swap volume among qualifying traders.',
     eligibility: [
-      'Active swap on ≥ 5 days in the week, OR',
-      '≥ $1,000 total swap volume over 7 days',
-      'Either condition qualifies — does NOT stack odds',
+      '≥ $1,000 swap volume in the trailing 7 days, OR',
+      'Active swap on ≥ 5 distinct days in the trailing 7 days',
     ],
     prizes: [
-      { place: '1st place', share: '40%' },
-      { place: '2nd place', share: '20%' },
-      { place: '3rd – 4th', share: '20% (10% each)' },
-      { place: '5th – 6th', share: '15% (7.5% each)' },
-      { place: '7th place', share: '5%' },
+      { place: 'Your share', share: 'your volume ÷ qualifying volume' },
+      { place: 'Paid from', share: 'Weekly bucket · trader side' },
     ],
-    note: 'Qualifying gates you in. Total weekly swap volume then determines which of the 7 places you land in — every recipient is a unique wallet.',
+    note: 'Traders who miss the gate get nothing from this bucket — their share is split among qualifiers automatically. Stacks with instant cashback.',
   },
   {
     id: 'monthly',
-    cadence: 'Monthly',
+    cadence: 'Monthly bonus',
     icon: CalendarRange,
     tone: 'gold',
-    share: '22.5%',
-    winners: 5,
-    drawCount: '1 distribution / month · 5 unique users',
-    fairness:
-      'Odds ∝ your monthly swap volume / total monthly swap volume.',
+    share: '13.5%',
+    winners: 'All qualifiers',
+    drawCount: 'Credited 1st of month 10:00 UTC',
+    fairness: 'Pro-rata by your calendar-month swap volume among qualifying traders.',
     eligibility: [
-      'Active swap on ≥ 20 days in the calendar month, OR',
-      '≥ $5,000 total swap volume during the month',
+      '≥ $5,000 swap volume in the calendar month, OR',
+      'Active swap on ≥ 20 distinct days in the month',
     ],
     prizes: [
-      { place: '1st place', share: '50%' },
-      { place: '2nd place', share: '20%' },
-      { place: '3rd place', share: '15%' },
-      { place: '4th place', share: '10%' },
-      { place: '5th place', share: '5%' },
+      { place: 'Your share', share: 'your volume ÷ qualifying volume' },
+      { place: 'Paid from', share: 'Monthly bucket · trader side' },
     ],
-    note: 'Longest qualification window and strictest anti-Sybil tier. The same wallet can earn across daily, weekly and monthly in the same period — but never twice within the same distribution.',
+    note: 'The strictest trader gate. Fewer qualifiers means a larger payout per wallet. Stacks with instant cashback and the weekly bonus.',
   },
 ];
 
@@ -104,18 +97,18 @@ export function RewardPools() {
             Path 1 · Trader rewards
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-            Trade and <span className="text-gradient-lift">earn loyalty weight</span>.
+            Trade and <span className="text-gradient-lift">earn it back</span>.
           </h2>
           <p className="mt-4 text-ink-muted">
-            Every USDC / EURC / cirBTC swap on LiftUp earns loyalty weight in
-            the daily, weekly and monthly reward distributions. Daily is
-            flat-odds so retail participants are never outgunned; weekly and
-            monthly are volume-weighted; every distribution selects unique
-            recipients.
+            Every USDC / EURC / cirBTC swap through LiftUp Pool earns instant
+            cashback. Traders who swap consistently also earn weekly and
+            monthly bonuses, split pro-rata by volume. No draws, no odds —
+            every qualifying wallet is paid. Swaps routed through Circle App
+            Kit fund the engine but do not earn trader rewards.
           </p>
           <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-bg-elevated/40 px-3 py-1 text-xs text-ink-subtle">
             <Repeat size={11} className="text-brand-400" />
-            Each pool below splits 60% Trader rewards / 40% LP rewards
+            Trader side = 60% of each bucket · 51.3% of all fees
           </p>
         </div>
 
@@ -174,7 +167,7 @@ function PoolCard({ pool, index }: { pool: Pool; index: number }) {
       </div>
 
       <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight">
-        {pool.cadence} distribution
+        {pool.cadence}
       </h3>
       <p className="mt-1 text-xs uppercase tracking-[0.14em] text-ink-subtle">
         {pool.drawCount}
@@ -184,7 +177,7 @@ function PoolCard({ pool, index }: { pool: Pool; index: number }) {
         <div className="rounded-xl border border-border bg-bg-base/40 px-3 py-2.5">
           <div className="flex items-center gap-1.5 text-ink-subtle">
             <Users size={11} />
-            Unique users
+            Recipients
           </div>
           <div className="mt-1 font-display text-xl font-semibold text-ink">
             {pool.winners}
@@ -193,7 +186,7 @@ function PoolCard({ pool, index }: { pool: Pool; index: number }) {
         <div className="rounded-xl border border-border bg-bg-base/40 px-3 py-2.5">
           <div className="flex items-center gap-1.5 text-ink-subtle">
             <Trophy size={11} />
-            Odds
+            Weighting
           </div>
           <div className="mt-1 text-[11px] leading-tight text-ink">
             {pool.fairness}
@@ -217,7 +210,7 @@ function PoolCard({ pool, index }: { pool: Pool; index: number }) {
 
       <div className="mt-5">
         <div className="text-[10px] uppercase tracking-[0.18em] text-brand-400">
-          Prize distribution
+          Payout
         </div>
         <ul className="mt-2 divide-y divide-border/60 overflow-hidden rounded-xl border border-border">
           {pool.prizes.map((p) => (

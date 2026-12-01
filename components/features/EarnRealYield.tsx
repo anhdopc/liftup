@@ -14,28 +14,26 @@ import {
 import { Container } from '@/components/common/Container';
 
 /**
- * Landing-page teaser for the loyalty-weighted reward mechanism. The full
+ * Landing-page teaser for the Lift Engine v1.1 reward model. The full
  * mechanics live on /reward — this section is the hook that pulls users
  * there.
  *
- * Three compact cards (Daily / Weekly / Monthly) carrying just enough
- * detail to make the value prop concrete:
- *   - recipient count (the big number — eye-catcher)
- *   - pool share + cadence
+ * Three compact cards (Daily / Weekly / Monthly), one per cadence bucket:
+ *   - share of total fees (the big number)
+ *   - when it is credited
  *   - one-line eligibility hint
- *   - one-line top-prize hook
+ *   - one-line hook
  */
-const DRAWS = [
+const CADENCES = [
   {
     id: 'daily',
     icon: Clock,
     tone: 'brand',
     cadence: 'Daily',
-    frequency: '1 distribution / day @ 10:00 UTC',
-    winners: 24,
+    frequency: 'Cashback every 10 min · LP at 10:00 UTC',
     share: '31.5%',
-    eligibility: '≥ $100 daily volume',
-    headline: 'Flat odds — retail wins as often as whales',
+    eligibility: 'Any LiftUp Pool swap ≥ $1 · LP ≥ $100 held 24h',
+    headline: 'Instant cashback on every swap — no gate',
     accent: 'from-brand-500/20 to-brand-500/0',
   },
   {
@@ -43,11 +41,10 @@ const DRAWS = [
     icon: CalendarDays,
     tone: 'violet',
     cadence: 'Weekly',
-    frequency: '1 distribution / week',
-    winners: 7,
+    frequency: 'Credited Monday 10:00 UTC',
     share: '31.5%',
-    eligibility: '5 days active OR $5k vol',
-    headline: '1st place takes 40% — volume-weighted',
+    eligibility: '≥ $1k volume OR 5 active days · LP ≥ $100',
+    headline: 'Pro-rata by volume — every qualifier is paid',
     accent: 'from-violet-500/20 to-violet-500/0',
   },
   {
@@ -55,11 +52,10 @@ const DRAWS = [
     icon: CalendarRange,
     tone: 'gold',
     cadence: 'Monthly',
-    frequency: '1 distribution / month',
-    winners: 5,
+    frequency: 'Credited 1st of month 10:00 UTC',
     share: '22.5%',
-    eligibility: '20 days active OR $10k vol',
-    headline: 'Top prize = 50% of monthly pool',
+    eligibility: '≥ $5k volume OR 20 active days · LP 20 days or $5k avg',
+    headline: 'LP loyalty premium up to 1.95× (tier × tenure)',
     accent: 'from-gold-500/20 to-gold-500/0',
   },
 ] as const;
@@ -79,16 +75,17 @@ export function EarnRealYield() {
           <p className="mt-4 text-ink-muted">
             Not emissions. Not a token to dump. Real USDC, EURC and cirBTC
             from real swap fees, split across{' '}
-            <span className="text-ink">three on-chain reward distributions</span>{' '}
-            — daily, weekly, monthly. Two parallel paths: trade to earn
-            loyalty weight, or provide liquidity to earn it. Both select
-            unique recipients on schedule.
+            <span className="text-ink">three on-chain reward buckets</span>{' '}
+            — daily, weekly, monthly. Two parallel paths: swap on LiftUp Pool
+            for instant cashback and bonuses, or provide liquidity for
+            pool-share rewards. No draws — every qualifying wallet is paid,
+            and you claim whenever you want.
           </p>
         </div>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {DRAWS.map((l, i) => (
-            <DrawCard key={l.id} lot={l} index={i} />
+          {CADENCES.map((c, i) => (
+            <CadenceCard key={c.id} lot={c} index={i} />
           ))}
         </div>
 
@@ -106,11 +103,11 @@ export function EarnRealYield() {
             </div>
             <div>
               <p className="text-sm font-medium text-ink">
-                Both swappers and LPs run their own parallel distributions.
+                Swappers and LPs each have their own side of every bucket.
               </p>
               <p className="mt-0.5 text-xs text-ink-muted">
-                Same cadence, same recipient counts. LP conviction tier &amp;
-                tenure stack a loyalty multiplier on weekly + monthly only.
+                60% trader · 40% LP. Conviction tier &amp; tenure multiply the
+                monthly LP reward only.
               </p>
             </div>
           </div>
@@ -127,11 +124,11 @@ export function EarnRealYield() {
   );
 }
 
-function DrawCard({
+function CadenceCard({
   lot,
   index,
 }: {
-  lot: (typeof DRAWS)[number];
+  lot: (typeof CADENCES)[number];
   index: number;
 }) {
   const Icon = lot.icon;
@@ -178,28 +175,28 @@ function DrawCard({
         <span
           className={`rounded-full border px-3 py-1 text-[10px] uppercase tracking-[0.16em] ${tone.pill}`}
         >
-          {lot.share} of pool
+          60 / 40 trader · LP
         </span>
       </div>
 
       <h3 className="relative mt-6 font-display text-2xl font-semibold tracking-tight">
-        {lot.cadence} distribution
+        {lot.cadence} bucket
       </h3>
       <p className="relative mt-1 text-xs uppercase tracking-[0.14em] text-ink-subtle">
         {lot.frequency}
       </p>
 
-      {/* The big number — recipient count */}
+      {/* The big number — share of total fees */}
       <div className="relative mt-7 flex items-baseline gap-3">
         <span
           className={`font-display text-6xl font-semibold tracking-tight ${tone.value}`}
         >
-          {lot.winners}
+          {lot.share}
         </span>
         <span className="text-xs uppercase tracking-[0.16em] text-ink-muted">
-          unique
+          of all
           <br />
-          users
+          fees
         </span>
       </div>
 

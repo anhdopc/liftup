@@ -13,55 +13,54 @@ import {
 /**
  * Anti-Sybil section.
  *
- * Design principles (from spec):
- *   - Not too harsh on real retail
- *   - Focus on stopping multi-account farming on the flat-odds Daily draw
- *   - Easy to verify on-chain, low gas
- *   - Strictness scales with reward tier (Daily < Weekly < Monthly)
- *   - LP rewards require a 24h hold-up after add before counting
- *   - Every draw produces unique winners only
+ * Rules from docs/lift-engine-spec.md (v1.1):
+ *   - LP rewards need $100+ in pool and a 24h hold (trust gate)
+ *   - Trader cashback is linear in volume, so wallet-splitting earns nothing extra
+ *   - Weekly / monthly trader bonuses have activity gates
+ *   - Monthly LP has the strictest hold requirement
+ *   - Every amount is reproducible from on-chain events
  */
 const RULES = [
   {
-    icon: Users,
-    title: 'Unique users per distribution',
-    desc:
-      'A single wallet cannot occupy more than one recipient slot in the same distribution. Even if you would have ranked 1st and 2nd, the second slot rolls down to the next eligible wallet.',
-    badge: 'All distributions',
-  },
-  {
     icon: Clock,
-    title: '24h LP hold-up',
+    title: '24h LP trust gate',
     desc:
-      'Liquidity added to the pool must sit there for at least 24 hours before it counts toward eligibility or weighted volume. Pulling early forfeits eligibility for that period.',
+      'Liquidity must sit in the pool for at least 24 hours before it counts for any LP reward. Hot money that adds and pulls inside a day earns nothing.',
     badge: 'LP rewards',
   },
   {
-    icon: Fingerprint,
-    title: 'Flat odds, hard gate',
+    icon: Users,
+    title: '$100 minimum LP value',
     desc:
-      'The daily distribution uses flat odds — splitting wallets dilutes rather than amplifies your edge. Paired with the $100 swap-or-LP gate, multi-account farming costs more than it pays.',
-    badge: 'Daily distribution',
+      'Positions under $100 at the snapshot block are excluded from every LP cadence. Their would-be share goes to qualifying LPs.',
+    badge: 'LP rewards',
   },
   {
     icon: TrendingUp,
-    title: 'Volume-weighted odds',
+    title: 'Linear cashback',
     desc:
-      'Weekly and monthly distributions are weighted by total volume. Splitting volume across N wallets gives N wallets 1/N of the odds each — same expected value, more gas paid. Sybil is self-defeating.',
+      'Instant cashback is a fixed share of swap volume. Splitting the same volume across N wallets earns the same total and only adds gas — Sybil is self-defeating.',
+    badge: 'Trader cashback',
+  },
+  {
+    icon: Fingerprint,
+    title: 'Activity gates on bonuses',
+    desc:
+      'Weekly bonus needs ≥ $1,000 volume or 5 active days in 7. Monthly needs ≥ $5,000 or 20 active days. One-off swaps never dilute committed traders.',
     badge: 'Weekly · Monthly',
   },
   {
     icon: Award,
-    title: 'Strictness scales with tier',
+    title: 'Strictness scales with cadence',
     desc:
-      'Daily is the lightest filter (flat odds, low gate). Weekly adds a 5-day or $5k threshold. Monthly demands 20 days active or $10k — combined with the 24h LP cooldown, it\'s the hardest to game.',
+      'Daily LP needs 24h. Monthly LP needs 20 days held in the month or a $5,000 average position — the hardest reward to farm.',
     badge: 'Daily → Monthly',
   },
   {
     icon: ShieldAlert,
-    title: 'On-chain verifiable, low gas',
+    title: 'Reproducible from chain data',
     desc:
-      'Every check is a read against pool & router events emitted on-chain — swap volume, LP add/remove timestamps, hold duration. No off-chain oracle, no extra gas cost on the user.',
+      'Every credit is computed from on-chain Swap and LP Transfer events with the published formulas, and emits an Accrued event anyone can audit.',
     badge: 'Verifiable',
   },
 ];
@@ -75,13 +74,13 @@ export function AntiSybil() {
             Anti-sybil &amp; fairness
           </p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-            One wallet, <span className="text-gradient-lift">one shot</span>.
+            Farming <span className="text-gradient-lift">doesn&apos;t pay</span>.
           </h2>
           <p className="mt-4 text-ink-muted">
             Sybil farming is the silent killer of every reward protocol.
-            LiftUp&apos;s anti-Sybil model is designed to be light on real
-            users and heavy on multi-account farms — every rule is verifiable
-            on-chain, gated by a 24-hour trust window before any distribution counts.
+            LiftUp&apos;s rules are light on real users and make multi-account
+            farming pointless — rewards scale with volume and time held, not
+            with the number of wallets.
           </p>
         </div>
 

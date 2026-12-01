@@ -17,8 +17,7 @@ const FAQS: FaqItem[] = [
         <span className="text-ink">0.05%</span> on LiftUp Pool swaps (the
         stable-pair tier — Aerodrome / Curve range). On the Circle App Kit
         route, LiftUp adds <span className="text-ink">10 bps</span> on top of
-        Circle&apos;s own fee. Both fees land in the on-chain
-        LiftEngine.
+        Circle&apos;s own fee. Both fees land in the on-chain LiftEngine.
       </>
     ),
   },
@@ -26,12 +25,13 @@ const FAQS: FaqItem[] = [
     q: 'Where do the fees actually go?',
     a: (
       <>
-        100% of every protocol fee is sent to the on-chain
-        LiftEngine contract. <span className="text-ink">settle()</span>{' '}
-        splits the inflow into 5 buckets per fixed constants —{' '}
+        100% of every protocol fee is sent to LiftEngine.{' '}
+        <span className="text-ink">settle()</span> splits new inflow by fixed
+        constants —{' '}
         <span className="text-ink">10% growth · 31.5% daily · 31.5% weekly ·
-        22.5% monthly · 4.5% bonus</span>. The splits cannot be changed even
-        by the owner.
+        22.5% monthly · 4.5% bonus</span> — and each cadence bucket splits
+        again <span className="text-ink">60% traders / 40% LPs</span> into
+        separate sub-buckets. The splits cannot be changed, even by the owner.
       </>
     ),
   },
@@ -39,76 +39,74 @@ const FAQS: FaqItem[] = [
     q: 'How do I earn rewards?',
     a: (
       <>
-        Two paths, both feed off the same buckets:
+        Two paths, both funded by the same buckets:
         <ul className="mt-2 space-y-1.5 pl-4">
           <li>
-            <span className="text-ink">Swap:</span> every USDC / EURC / cirBTC
-            trade on LiftUp Pool earns loyalty weight in the daily / weekly /
-            monthly reward distributions. Daily = flat odds, weekly + monthly =
-            volume-weighted.
+            <span className="text-ink">Swap on LiftUp Pool:</span> instant
+            cashback on every USDC / EURC / cirBTC swap (≈ $0.0945 per $1,000),
+            plus weekly and monthly bonuses split pro-rata by volume among
+            qualifying traders.
           </li>
           <li>
-            <span className="text-ink">Provide LP:</span> 20% of each bucket
-            pays out pro-rata by your % of pool (steady yield) + another 20%
-            via a loyalty-weighted distribution with conviction tier &amp;
-            tenure multipliers.
-          </li>
-        </ul>
-      </>
-    ),
-  },
-  {
-    q: 'Who picks the recipients — is it really random?',
-    a: (
-      <>
-        Off-chain bot using a deterministic PRNG seeded by{' '}
-        <span className="font-mono text-ink">
-          sha256(block_hash : cadence_label)
-        </span>
-        . The seed is printed in every distribution log so anyone can
-        reproduce the recipient list against the on-chain
-        <span className="text-ink"> Distributed</span> events. Mainnet will
-        upgrade to Chainlink VRF or commit-reveal for verifiable randomness.
-      </>
-    ),
-  },
-  {
-    q: 'What stops Sybil farming?',
-    a: (
-      <>
-        Daily flat-odds + a $100 swap-or-LP gate cap the upside of multi-
-        wallet farming. Weekly + monthly are volume-weighted so splitting
-        across wallets dilutes — same expected value, more gas paid. LP needs
-        a <span className="text-ink">24-hour hold</span> before counting
-        toward eligibility. Every distribution produces unique users only.
-      </>
-    ),
-  },
-  {
-    q: 'When does the cron actually run?',
-    a: (
-      <>
-        GitHub Actions workflow fires:
-        <ul className="mt-2 space-y-1 pl-4">
-          <li>
-            <span className="text-ink">10:00 UTC every day</span> for the
-            daily distribution (one tx drains yesterday&apos;s bucket — 24
-            trader recipients + 24 LP loyalty-distribution recipients +
-            pro-rata to every qualified LP)
-          </li>
-          <li>
-            <span className="text-ink">Monday 10:00 UTC</span> for the weekly
-            distribution (7 users, volume-weighted)
-          </li>
-          <li>
-            <span className="text-ink">1st of month 10:00 UTC</span> for the
-            monthly distribution (5 users, volume-weighted)
+            <span className="text-ink">Provide LP:</span> daily rewards by %
+            of pool, weekly rewards weighted toward busier pools, and a monthly
+            loyalty premium multiplied by conviction tier &amp; tenure.
           </li>
         </ul>
         <p className="mt-2">
-          Each run is logged in the GitHub Actions tab and emits a
-          Accrued event you can read on the Arc explorer.
+          Swaps routed through Circle App Kit pay the 10 bps fee into
+          LiftEngine but do not earn trader rewards.
         </p>
+      </>
+    ),
+  },
+  {
+    q: 'Is there any randomness?',
+    a: (
+      <>
+        No. v1.1 replaced the old draws with deterministic, pro-rata payouts.
+        An off-chain job reads on-chain Swap and LP Transfer events, applies
+        the published formulas and calls{' '}
+        <span className="font-mono text-ink">accrue*</span> on LiftEngine.
+        Anyone can re-derive the same amounts from the same events; every
+        credit emits an <span className="text-ink">Accrued</span> event.
+      </>
+    ),
+  },
+  {
+    q: 'When are rewards credited?',
+    a: (
+      <>
+        <ul className="space-y-1 pl-4">
+          <li>
+            <span className="text-ink">Trader cashback:</span> batched every 10
+            minutes
+          </li>
+          <li>
+            <span className="text-ink">Daily LP:</span> 10:00 UTC every day
+          </li>
+          <li>
+            <span className="text-ink">Weekly trader + LP:</span> Monday 10:00 UTC
+          </li>
+          <li>
+            <span className="text-ink">Monthly trader + LP:</span> 1st of the
+            month, 10:00 UTC
+          </li>
+        </ul>
+        <p className="mt-2">
+          If nobody qualifies in a run, that bucket simply carries over to the
+          next one.
+        </p>
+      </>
+    ),
+  },
+  {
+    q: 'How do I claim?',
+    a: (
+      <>
+        Credited rewards stay in LiftEngine under your address with no expiry.
+        Use the claim card above — one <span className="text-ink">claim()</span>{' '}
+        transaction sends all your accrued USDC, EURC and cirBTC to your wallet.
       </>
     ),
   },
@@ -116,21 +114,22 @@ const FAQS: FaqItem[] = [
     q: 'What about the bonus bucket?',
     a: (
       <>
-        4.5% accrues to a separate bonus bucket but there&apos;s no scheduled
-        bonus program right now. A manual sweep job folds it into the growth
-        wallet periodically — when a community event launches, that sweep
-        stops and the bonus pays the event participants.
+        4.5% accrues to a separate bonus reserve. No bonus program is active
+        right now; the only thing the owner can do with it is sweep it to the
+        growth wallet.
       </>
     ),
   },
   {
-    q: 'Will the contracts be upgraded?',
+    q: 'What can the owner change?',
     a: (
       <>
-        Distributor splits are <span className="text-ink">constants</span>,
-        not setters — they cannot be upgraded. Owner functions are limited to
-        selecting recipients from bucket balances. Before mainnet, ownership
-        migrates to a 3-of-5 multi-sig (published founders).
+        LiftEngine has no upgrade path and its bucket splits are{' '}
+        <span className="text-ink">constants</span>. The owner can submit
+        accruals, withdraw the growth bucket and sweep the bonus reserve (both
+        only to the growth wallet), and set a one-time, capped launch boost per
+        pair (max 2.0×, max 30 days). The owner cannot touch balances already
+        credited to users.
       </>
     ),
   },
@@ -146,8 +145,8 @@ export function RewardFAQ() {
             What&apos;s live · <span className="text-gradient-lift">how it works</span>
           </h2>
           <p className="mt-4 text-ink-muted">
-            Every claim below is on-chain right now. Open an item to verify
-            with the relevant contract reference.
+            How LiftEngine and the reward job work. Contract addresses are
+            listed on the Docs page.
           </p>
         </div>
 

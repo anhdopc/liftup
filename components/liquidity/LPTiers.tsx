@@ -20,41 +20,41 @@ const TIERS: Tier[] = [
     name: 'Sprout',
     audience: 'New users + retail LPs',
     range: '$100 – $1,000 in pool',
-    multiplier: '1.00× base win-rate',
+    multiplier: '1.00× monthly',
     icon: Sprout,
     tone: 'brand',
     perks: [
-      'Enters all three LP reward distributions — daily flat-odds + weekly &amp; monthly volume-weighted',
-      'No multiplier penalty; the same odds-per-dollar as everyone else',
-      'First in line for the bonus reserve once a community-event program launches',
+      'Earns daily and weekly LP rewards by % of pool once the 24h hold passes',
+      'Base 1.00× weight in the monthly loyalty premium',
+      'Tenure still counts — hold 180 days for 1.50×',
     ],
   },
   {
     id: 'climber',
     name: 'Climber',
     audience: 'Mid-tier + light whales',
-    range: '$1,001 – $5,000 in pool',
-    multiplier: '1.15× weekly &amp; monthly',
+    range: '$1,000 – $5,000 in pool',
+    multiplier: '1.15× monthly',
     icon: Mountain,
     tone: 'violet',
     perks: [
-      '1.15× weight on weekly &amp; monthly LP reward distributions (daily stays flat)',
-      'Unlocks weekly "consistency bonus" after holding liquidity 4+ weeks',
-      'Eligible for early-access airdrops from partner protocols on Arc',
+      '1.15× weight in the monthly LP distribution',
+      'Stacks with tenure — up to 1.15 × 1.50 = 1.725×',
+      'Daily and weekly LP rewards pay the same per-dollar rate as everyone',
     ],
   },
   {
     id: 'summit',
     name: 'Summit',
     audience: 'True whales + loyal LPs',
-    range: '$5,001+ in pool',
-    multiplier: '1.30× weekly &amp; monthly',
+    range: '$5,000+ in pool',
+    multiplier: '1.30× monthly',
     icon: Crown,
     tone: 'gold',
     perks: [
-      '1.30× weight on weekly &amp; monthly, stacks with tenure multiplier',
-      'Direct line to a governance seat before mainnet launch',
-      'Eligible for monthly partner-token allocations on top of LiftUp rewards',
+      '1.30× weight in the monthly LP distribution',
+      'Stacks with tenure — up to 1.30 × 1.50 = 1.95×',
+      'Qualifies for monthly on ≥ $5,000 average LP value, without the 20-day hold',
     ],
   },
 ];
@@ -71,20 +71,19 @@ export function LPTiers() {
             Earn together, <span className="text-gradient-lift">scale with loyalty</span>.
           </h2>
           <p className="mt-4 text-ink-muted">
-            Conviction tier &amp; tenure multipliers apply to the{' '}
-            <span className="text-ink">LP loyalty distribution half</span>{' '}
-            (20% of each pool) on <span className="text-ink">weekly and
-            monthly</span> distributions — daily is flat-odds for fairness.
-            The other half of the LP bucket (20% pro-rata) pays out by{' '}
-            <span className="text-ink">% of pool</span> alone, no
-            multipliers — so every qualified LP always earns.
+            Each LP cadence pays differently.{' '}
+            <span className="text-ink">Daily</span> pays by your % of pool.{' '}
+            <span className="text-ink">Weekly</span> pays by % of pool,
+            weighted toward pools that saw more swap volume.{' '}
+            <span className="text-ink">Monthly</span> is the loyalty premium —
+            your share is multiplied by your conviction tier and tenure.
           </p>
           <p className="mt-3 text-xs text-ink-subtle">
             <span className="text-gold-500">Passive tenure:</span> there&apos;s
             no "lock" button — the bot counts your holding duration from the
             block of your first LP mint. Remove all your LP and add again →
             the clock restarts. Partial removes leave the timestamp untouched.
-            24h minimum hold before any distribution counts (trust gate / anti-Sybil).
+            Every LP reward needs $100+ in the pool and a 24h minimum hold (trust gate / anti-Sybil).
           </p>
         </div>
 
@@ -94,7 +93,7 @@ export function LPTiers() {
           ))}
         </div>
 
-        {/* Time-lock multiplier strip — now framed as win-rate, not yield */}
+        {/* Tenure multiplier strip — monthly LP distribution only */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -115,9 +114,8 @@ export function LPTiers() {
                 <span className="text-ink">Holding-based</span>, not an
                 explicit lock action — your multiplier grows as you keep
                 LP in the pool past 30 / 90 / 180 days. Applied to the
-                weekly &amp; monthly LP loyalty distribution half only.
-                Pro-rata 20% pays everyone by % of pool regardless of
-                tenure — so even a fresh LP earns from day 0.
+                monthly LP distribution only. Daily and weekly pay everyone
+                by % of pool regardless of tenure.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3 p-7 sm:grid-cols-4">
@@ -144,11 +142,11 @@ export function LPTiers() {
           <p className="mt-3 text-sm text-ink-muted">
             A <span className="text-ink">Climber</span> LP with{' '}
             <span className="text-ink">$3,000</span> in the pool and{' '}
-            <span className="text-ink">90 days of tenure</span> enters the
-            weekly distribution with a loyalty multiplier of{' '}
+            <span className="text-ink">90 days of tenure</span> gets a
+            monthly weight of{' '}
             <span className="font-display text-ink">1.15× × 1.25× = 1.4375×</span>{' '}
-            on top of their base volume weighting — applied to every LP
-            reward distribution they qualify for.
+            their pool share. Their daily and weekly LP rewards are paid on
+            pool share alone.
           </p>
         </motion.div>
       </div>
@@ -206,7 +204,7 @@ function TierCard({ tier, index }: { tier: Tier; index: number }) {
         {tier.perks.map((perk) => (
           <li key={perk} className="flex items-start gap-2">
             <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-brand-400" />
-            <span dangerouslySetInnerHTML={{ __html: perk }} />
+            <span>{perk}</span>
           </li>
         ))}
       </ul>
