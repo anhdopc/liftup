@@ -8,7 +8,7 @@ import {
   useWriteContract,
 } from 'wagmi';
 import { erc20Abi } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import { LIFTUP_ROUTER, liftupRouterAbi } from '@/lib/liftupAmm';
 
 export type RemoveLiquidityStep =
@@ -39,7 +39,7 @@ export function useRemoveLiquidity({ pair, tokenA, tokenB }: UseRemoveLiquidityA
   const { writeContractAsync, data: txHash, reset: resetWrite } = useWriteContract();
   const { isSuccess: txSuccess, isError: txError } = useWaitForTransactionReceipt({
     hash: txHash,
-    chainId: arcTestnet.id,
+    chainId: arcMainnet.id,
     query: { enabled: !!txHash },
   });
 
@@ -49,7 +49,7 @@ export function useRemoveLiquidity({ pair, tokenA, tokenB }: UseRemoveLiquidityA
     abi: erc20Abi,
     functionName: 'allowance',
     args: address ? [address, LIFTUP_ROUTER] : undefined,
-    chainId: arcTestnet.id,
+    chainId: arcMainnet.id,
     query: { enabled: !!address, refetchInterval: 5_000 },
   });
 
@@ -75,7 +75,7 @@ export function useRemoveLiquidity({ pair, tokenA, tokenB }: UseRemoveLiquidityA
           abi: erc20Abi,
           functionName: 'approve',
           args: [LIFTUP_ROUTER, liquidity],
-          chainId: arcTestnet.id,
+          chainId: arcMainnet.id,
         });
       } catch (err) {
         setStep('error');
@@ -116,7 +116,7 @@ export function useRemoveLiquidity({ pair, tokenA, tokenB }: UseRemoveLiquidityA
             address,
             deadline,
           ],
-          chainId: arcTestnet.id,
+          chainId: arcMainnet.id,
         });
       } catch (err) {
         setStep('error');

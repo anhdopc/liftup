@@ -9,7 +9,7 @@ const STEPS = [
   {
     icon: Wallet,
     title: 'Connect to Arc',
-    desc: 'One click adds Arc Testnet to your wallet. No private RPC tweaks, no custom chain config — Reown handles the add-and-switch.',
+    desc: 'One click adds Arc Mainnet to your wallet. No private RPC tweaks, no custom chain config — Reown handles the add-and-switch.',
     href: '/swap',
     cta: 'Open swap',
   },

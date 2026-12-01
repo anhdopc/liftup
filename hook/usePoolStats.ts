@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { useAccount, useReadContracts } from 'wagmi';
 import { erc20Abi, formatUnits } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import {
   LIFTUP_PAIR_USDC_EURC,
   liftupPairAbi,
@@ -57,26 +57,26 @@ export function usePoolStats(
           address: pairAddress,
           abi: liftupPairAbi,
           functionName: 'token0' as const,
-          chainId: arcTestnet.id,
+          chainId: arcMainnet.id,
         },
         {
           address: pairAddress,
           abi: liftupPairAbi,
           functionName: 'getReserves' as const,
-          chainId: arcTestnet.id,
+          chainId: arcMainnet.id,
         },
         {
           address: pairAddress,
           abi: liftupPairAbi,
           functionName: 'totalSupply' as const,
-          chainId: arcTestnet.id,
+          chainId: arcMainnet.id,
         },
         {
           address: pairAddress,
           abi: erc20Abi,
           functionName: 'balanceOf' as const,
           args: [address ?? '0x0000000000000000000000000000000000000000'] as const,
-          chainId: arcTestnet.id,
+          chainId: arcMainnet.id,
         },
       ] as const,
     [address, pairAddress],

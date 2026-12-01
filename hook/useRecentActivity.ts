@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePublicClient } from 'wagmi';
 import { parseAbiItem, formatUnits, type Log } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 
 const SWAP_EVENT = parseAbiItem(
   'event Swap(address indexed sender, uint256 amount0In, uint256 amount1In, uint256 amount0Out, uint256 amount1Out, address indexed to)',
@@ -19,7 +19,7 @@ const BURN_EVENT = parseAbiItem(
 
 const TOKEN_DECIMALS = 6;
 
-// Arc Testnet caps eth_getLogs at a 10k-block window. Each chunk fetches
+// Arc Mainnet caps eth_getLogs at a 10k-block window. Each chunk fetches
 // Swap + Mint + Burn events in parallel and the merged result is sorted
 // by block number descending. Six chunks ≈ 57k blocks ≈ 32 hours.
 const CHUNK_BLOCKS = 9_500n;
@@ -67,7 +67,7 @@ export function useRecentActivity(
   const chunks = options?.chunks ?? DEFAULT_CHUNKS;
   const max = options?.max ?? 15;
   const refreshKey = options?.refreshKey ?? 0;
-  const client = usePublicClient({ chainId: arcTestnet.id });
+  const client = usePublicClient({ chainId: arcMainnet.id });
 
   const [items, setItems] = useState<ActivityEvent[]>([]);
   const [loading, setLoading] = useState(false);

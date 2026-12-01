@@ -18,7 +18,7 @@ const FAQS: FaqItem[] = [
         stable-pair tier — Aerodrome / Curve range). On the Circle App Kit
         route, LiftUp adds <span className="text-ink">10 bps</span> on top of
         Circle&apos;s own fee. Both fees land in the on-chain
-        RewardDistributor.
+        LiftEngine.
       </>
     ),
   },
@@ -27,7 +27,7 @@ const FAQS: FaqItem[] = [
     a: (
       <>
         100% of every protocol fee is sent to the on-chain
-        RewardDistributor contract. <span className="text-ink">settle()</span>{' '}
+        LiftEngine contract. <span className="text-ink">settle()</span>{' '}
         splits the inflow into 5 buckets per fixed constants —{' '}
         <span className="text-ink">10% growth · 31.5% daily · 31.5% weekly ·
         22.5% monthly · 4.5% bonus</span>. The splits cannot be changed even
@@ -107,7 +107,7 @@ const FAQS: FaqItem[] = [
         </ul>
         <p className="mt-2">
           Each run is logged in the GitHub Actions tab and emits a
-          Distributed event you can read on ArcScan.
+          Accrued event you can read on the Arc explorer.
         </p>
       </>
     ),

@@ -3,7 +3,7 @@
 import { useCallback, useMemo } from 'react';
 import { useAccount, useBalance, useReadContracts } from 'wagmi';
 import { erc20Abi, formatUnits } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import { ARC_TOKENS, isTokenDeployed, type Token } from '@/lib/tokens';
 
 export interface TokenBalance {
@@ -23,7 +23,7 @@ export interface UseTokenBalancesResult {
 const REFETCH_INTERVAL_MS = 5_000;
 
 /**
- * Reads balances for every token in ARC_TOKENS on Arc testnet. Native is
+ * Reads balances for every token in ARC_TOKENS on Arc Mainnet. Native is
  * fetched via eth_getBalance; ERC-20s via batched multicall. Returns a map
  * keyed by symbol plus a refetch trigger the UI can fire after a swap so
  * the user sees the new balance without manually refreshing.
@@ -33,7 +33,7 @@ export function useTokenBalances(): UseTokenBalancesResult {
 
   const { data: nativeData, refetch: refetchNative } = useBalance({
     address,
-    chainId: arcTestnet.id,
+    chainId: arcMainnet.id,
     query: {
       enabled: !!address,
       refetchInterval: REFETCH_INTERVAL_MS,
@@ -49,7 +49,7 @@ export function useTokenBalances(): UseTokenBalancesResult {
       abi: erc20Abi,
       functionName: 'balanceOf' as const,
       args: [address ?? '0x0000000000000000000000000000000000000000'] as const,
-      chainId: arcTestnet.id,
+      chainId: arcMainnet.id,
     })),
     query: {
       enabled: !!address && erc20Tokens.length > 0,

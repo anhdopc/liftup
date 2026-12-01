@@ -1,6 +1,6 @@
 /**
  * Circle App Kit — singleton entry point for USDC <-> EURC swaps on
- * Arc Testnet. The kit handles routing, liquidity sourcing and approval
+ * Arc Mainnet. The kit handles routing, liquidity sourcing and approval
  * (via EIP-2612 permit when supported, with `approve` as fallback).
  *
  * Architecture notes
@@ -20,7 +20,7 @@ import { AppKit } from '@circle-fin/app-kit';
 import { createViemAdapterFromProvider } from '@circle-fin/adapter-viem-v2';
 import { getAddress } from 'viem';
 
-export const CIRCLE_SWAP_CHAIN = 'Arc_Testnet' as const;
+export const CIRCLE_SWAP_CHAIN = 'Arc' as const;
 
 // ---------------------------------------------------------------------------
 // LiftUp protocol fee — Circle App Kit will route this percentage of every
@@ -45,12 +45,11 @@ function safeAddress(raw: string | undefined, fallback: string): `0x${string}` {
 }
 
 // Circle App Kit's customFee routes the LiftUp surcharge here. Point this
-// at the on-chain RewardDistributor so the 10 bps from Circle-routed
-// swaps lands in the same 5-bucket split as the 0.05% LiftupPair fee —
-// see Option A in the reward model on /reward.
+// at LiftEngine so the 10 bps from Circle-routed swaps lands in the same
+// bucket split as LiftupPair fees.
 export const LIFTUP_TREASURY: `0x${string}` = safeAddress(
   process.env.NEXT_PUBLIC_LIFTUP_TREASURY,
-  '0x1300c7F9F204Cf6F55192B809bD6F667acf80497',
+  '0x5748BA153491A1fcBF051e9E2a588a3914F08E16',
 );
 
 /** True when both fee fields are populated and addressable. */

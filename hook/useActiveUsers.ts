@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { usePublicClient } from 'wagmi';
 import { parseAbiItem, type Log, type PublicClient } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import { LIFTUP_ROUTER } from '@/lib/liftupAmm';
 import { DEPLOYED_PAIR_ADDRESSES } from '@/lib/pools';
 
@@ -117,7 +117,7 @@ async function scanActiveUsers(client: PublicClient): Promise<Set<string>> {
  *     overwriting good cache.
  */
 export function useActiveUsers(): { count: number; loading: boolean } {
-  const client = usePublicClient({ chainId: arcTestnet.id }) as
+  const client = usePublicClient({ chainId: arcMainnet.id }) as
     | PublicClient
     | undefined;
 

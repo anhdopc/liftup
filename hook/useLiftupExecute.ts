@@ -8,7 +8,7 @@ import {
   useWriteContract,
 } from 'wagmi';
 import { erc20Abi, parseUnits } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import { LIFTUP_ROUTER, liftupRouterAbi } from '@/lib/liftupAmm';
 import { USDC_ON_ARC, EURC_ON_ARC, type Token } from '@/lib/tokens';
 
@@ -38,7 +38,7 @@ export function useLiftupAllowance(tokenIn: Token) {
     abi: erc20Abi,
     functionName: 'allowance',
     args: address && tokenAddr ? [address, LIFTUP_ROUTER] : undefined,
-    chainId: arcTestnet.id,
+    chainId: arcMainnet.id,
     query: { enabled: !!address && !!tokenAddr },
   });
 }
@@ -57,7 +57,7 @@ export function useLiftupExecute() {
   const { isLoading: isMining, isSuccess: txSuccess, isError: txError } =
     useWaitForTransactionReceipt({
       hash: txHash,
-      chainId: arcTestnet.id,
+      chainId: arcMainnet.id,
       query: { enabled: !!txHash },
     });
 
@@ -88,7 +88,7 @@ export function useLiftupExecute() {
           abi: erc20Abi,
           functionName: 'approve',
           args: [LIFTUP_ROUTER, amountInRaw],
-          chainId: arcTestnet.id,
+          chainId: arcMainnet.id,
         });
       } catch (err) {
         setStep('error');
@@ -135,7 +135,7 @@ export function useLiftupExecute() {
             address,
             deadline,
           ],
-          chainId: arcTestnet.id,
+          chainId: arcMainnet.id,
         });
       } catch (err) {
         setStep('error');

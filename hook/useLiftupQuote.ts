@@ -3,7 +3,7 @@
 import { useEffect, useMemo } from 'react';
 import { useReadContract } from 'wagmi';
 import { formatUnits, parseUnits } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import {
   LIFTUP_ROUTER,
   isLiftupAmmDeployed,
@@ -80,7 +80,7 @@ export function useLiftupQuote(params: {
       tokenInAddr && tokenOutAddr
         ? [amountInRaw, tokenInAddr, tokenOutAddr]
         : undefined,
-    chainId: arcTestnet.id,
+    chainId: arcMainnet.id,
     query: { enabled: canQuery },
   });
 

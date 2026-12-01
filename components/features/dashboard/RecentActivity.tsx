@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight, History, Loader2, Plus, Minus } from 'lucide-react';
 import { useAppKitAccount } from '@reown/appkit/react';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import { LIFTUP_PAIR_USDC_EURC } from '@/lib/liftupAmm';
 import { USDC_ON_ARC } from '@/lib/tokens';
 import { cn, formatNumber } from '@/lib/utils';
@@ -81,7 +81,7 @@ function ActivityRow({
 
   return (
     <Link
-      href={`${arcTestnet.blockExplorers.default.url}/tx/${ev.txHash}`}
+      href={`${arcMainnet.blockExplorers.default.url}/tx/${ev.txHash}`}
       target="_blank"
       rel="noreferrer noopener"
       className={cn(

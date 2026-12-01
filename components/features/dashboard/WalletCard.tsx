@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Copy, ExternalLink, Wallet } from 'lucide-react';
 import { useAppKit, useAppKitAccount } from '@reown/appkit/react';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import { findToken } from '@/lib/tokens';
 import { cn, formatNumber, shortenAddress } from '@/lib/utils';
 import { TokenIcon } from '@/components/features/swap/TokenIcon';
@@ -55,7 +55,7 @@ export function WalletCard() {
             <div className="font-display text-sm font-medium text-ink">
               {shortenAddress(address)}
             </div>
-            <div className="text-[11px] text-ink-muted">Connected · Arc Testnet</div>
+            <div className="text-[11px] text-ink-muted">Connected · Arc Mainnet</div>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -73,12 +73,12 @@ export function WalletCard() {
             <Copy size={13} />
           </button>
           <Link
-            href={`${arcTestnet.blockExplorers.default.url}/address/${address}`}
+            href={`${arcMainnet.blockExplorers.default.url}/address/${address}`}
             target="_blank"
             rel="noreferrer noopener"
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-ink-muted hover:border-brand-400/40 hover:text-brand-400"
-            aria-label="Open on ArcScan"
-            title="View on ArcScan"
+            aria-label="Open on Arc Explorer"
+            title="View on Arc Explorer"
           >
             <ExternalLink size={13} />
           </Link>

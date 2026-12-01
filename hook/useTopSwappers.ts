@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { usePublicClient } from 'wagmi';
 import { parseAbiItem, formatUnits, type Log, type PublicClient } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import {
   DEPLOYED_PAIR_ADDRESSES,
   PAIR_CONFIGS_BY_ADDRESS,
@@ -128,7 +128,7 @@ export function useTopSwappers(
   // Undefined chunks → scanTopSwappers auto-sizes via computeAllTimeChunks.
   const chunks = options?.chunks;
   const limit = options?.limit ?? 10;
-  const client = usePublicClient({ chainId: arcTestnet.id }) as
+  const client = usePublicClient({ chainId: arcMainnet.id }) as
     | PublicClient
     | undefined;
 

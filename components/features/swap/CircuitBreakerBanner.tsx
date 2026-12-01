@@ -96,7 +96,7 @@ export function CircuitBreakerBanner({
           LiftUp doesn&apos;t have a native LP pool for this pair yet — your
           swap routes through Circle App Kit. Once LP is seeded on chain,
           the LiftUp Pool route becomes available automatically and the
-          0.05% LP fee flows back into the on-chain RewardDistributor.
+          0.05% LP fee flows back into the on-chain LiftEngine.
         </>
       );
     }

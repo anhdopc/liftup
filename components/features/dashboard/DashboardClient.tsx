@@ -21,7 +21,7 @@ export function DashboardClient() {
         </h2>
         <p className="mx-auto mt-3 max-w-md text-sm text-ink-muted">
           Sign in with your wallet to view balances, LP positions, and your recent on-chain
-          activity on Arc Testnet.
+          activity on Arc Mainnet.
         </p>
         <button
           type="button"

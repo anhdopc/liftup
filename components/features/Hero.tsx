@@ -20,7 +20,7 @@ export function Hero() {
 
   const stats: { label: string; value: string }[] = [
     {
-      label: 'TVL on Arc Testnet',
+      label: 'TVL on Arc Mainnet',
       value: hasData ? `$${formatCompact(tvlUsd)}` : '—',
     },
     {

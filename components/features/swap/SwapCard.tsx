@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import { ArrowDown, ChevronDown, Info, Loader2, RefreshCw, Wallet, Zap } from 'lucide-react';
 import { useAppKit, useAppKitAccount, useAppKitNetwork } from '@reown/appkit/react';
 import { findToken, type Token } from '@/lib/tokens';
-import { arcTestnet, ARC_FAUCET_URL } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import { cn, formatNumber } from '@/lib/utils';
 import { useArcGasFee } from '@/hook/useArcGasFee';
 import { useAddArcNetwork } from '@/hook/useAddArcNetwork';
@@ -64,7 +64,7 @@ export function SwapCard() {
   const [secondsLeft, setSecondsLeft] = useState(QUOTE_TTL_SEC);
   const autoSwitchAttempted = useRef(false);
 
-  const isOnArc = chainId === arcTestnet.id;
+  const isOnArc = chainId === arcMainnet.id;
   const hasInput = !!amountIn && parseFloat(amountIn) > 0;
 
   // On-chain balances (real). Empty map when wallet disconnected or wrong chain.
@@ -81,7 +81,7 @@ export function SwapCard() {
     if (autoSwitchAttempted.current) return;
     if (!chainId) return;
     autoSwitchAttempted.current = true;
-    if (chainId !== arcTestnet.id) {
+    if (chainId !== arcMainnet.id) {
       void addOrSwitch();
     }
   }, [isConnected, chainId, addOrSwitch]);
@@ -241,7 +241,7 @@ export function SwapCard() {
           tokenOut: tokenOut.symbol,
           txHash: liftupTxHash,
           explorerUrl: liftupTxHash
-            ? `${arcTestnet.blockExplorers.default.url}/tx/${liftupTxHash}`
+            ? `${arcMainnet.blockExplorers.default.url}/tx/${liftupTxHash}`
             : undefined,
         }
       : circleResult;
@@ -393,7 +393,7 @@ export function SwapCard() {
         <div>
           <h1 className="font-display text-xl font-semibold tracking-tight">Swap</h1>
           <p className="text-xs text-ink-muted">
-            Trade on <span className="text-brand-400">Arc Testnet</span> · USDC-native gas
+            Trade on <span className="text-brand-400">Arc Mainnet</span> · USDC-native gas
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -540,7 +540,7 @@ export function SwapCard() {
               ) : (
                 <>
                   {(LIFTUP_FEE_BPS / 100).toFixed(2)}% LiftUp fee still funds
-                  the RewardDistributor — but Circle swaps do NOT count
+                  the LiftEngine — but Circle swaps do NOT count
                   toward your loyalty weight. Open Settings → switch route
                   to LiftUp Pool to qualify.
                 </>
@@ -621,7 +621,7 @@ export function SwapCard() {
               value={
                 <span className="inline-flex items-center gap-1.5">
                   <Zap size={11} className="text-brand-400" />
-                  {quote.engine === 'liftup' ? 'LiftUp Pool · Arc Testnet' : 'Circle App Kit · Arc Testnet'}
+                  {quote.engine === 'liftup' ? 'LiftUp Pool · Arc Mainnet' : 'Circle App Kit · Arc Mainnet'}
                 </span>
               }
             />
@@ -679,8 +679,8 @@ export function SwapCard() {
             <p>{switchError}</p>
             <p className="mt-1 text-ink-muted">
               Manual add in MetaMask · Settings → Networks → Add network:
-              Chain ID <span className="text-ink">5042002</span> · RPC{' '}
-              <span className="text-ink">https://rpc.testnet.arc.network</span> · Symbol{' '}
+              Chain ID <span className="text-ink">5042</span> · RPC{' '}
+              <span className="text-ink">https://rpc.mainnet.arc.io</span> · Symbol{' '}
               <span className="text-ink">USDC</span>.
             </p>
           </div>
@@ -696,13 +696,13 @@ export function SwapCard() {
               {(result.explorerUrl || result.txHash) && (
                 <Link
                   href={
-                    result.explorerUrl ?? `${arcTestnet.blockExplorers.default.url}/tx/${result.txHash}`
+                    result.explorerUrl ?? `${arcMainnet.blockExplorers.default.url}/tx/${result.txHash}`
                   }
                   target="_blank"
                   rel="noreferrer noopener"
                   className="mt-1 inline-block text-brand-400 hover:underline"
                 >
-                  View on ArcScan ↗
+                  View on Arc Explorer ↗
                 </Link>
               )}
             </div>
@@ -737,15 +737,7 @@ export function SwapCard() {
       <div className="mt-4 flex items-start gap-2 rounded-xl border border-border bg-bg-surface/30 px-3.5 py-3 text-xs text-ink-muted">
         <Info size={13} className="mt-0.5 shrink-0 text-brand-400" />
         <div>
-          Arc Testnet uses USDC for gas. Need test funds?{' '}
-          <Link
-            href={ARC_FAUCET_URL}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="text-brand-400 hover:underline"
-          >
-            Grab some from Circle's faucet ↗
-          </Link>
+          Arc Mainnet uses USDC for gas — no other token needed.
         </div>
       </div>
 

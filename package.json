@@ -11,6 +11,8 @@
     "hh": "hardhat",
     "compile": "hardhat compile",
     "deploy:pool": "hardhat run scripts/deploy-pool.js --network arcTestnet",
+    "deploy:engine": "hardhat run scripts/deploy-lift-engine.js --network arcTestnet",
+    "deploy:mainnet": "hardhat run scripts/deploy-mainnet.js --network arcMainnet",
     "seed:pool": "hardhat run scripts/seed-liquidity.js --network arcTestnet",
     "reward:distribute": "hardhat run scripts/distribute-rewards.js --network arcTestnet",
     "reward:sweep": "hardhat run scripts/sweep-growth.js --network arcTestnet",
@@ -24,10 +26,11 @@
     "brand:render": "node scripts/render-brand-assets.js"
   },
   "dependencies": {
-    "@circle-fin/adapter-viem-v2": "^1.11.0",
-    "@circle-fin/app-kit": "^1.5.1",
-    "@circle-fin/bridge-kit": "^1.10.0",
+    "@circle-fin/adapter-viem-v2": "^1.20.4",
+    "@circle-fin/app-kit": "^1.23.1",
+    "@circle-fin/bridge-kit": "^1.17.4",
     "@circle-fin/developer-controlled-wallets": "^10.6.0",
+    "@circle-fin/earn-kit": "1.15.1",
     "@reown/appkit": "1.6.5",
     "@reown/appkit-adapter-wagmi": "1.6.5",
     "@tanstack/react-query": "5.59.20",
@@ -40,7 +43,7 @@
     "react-dom": "18.3.1",
     "tailwind-merge": "2.5.5",
     "tailwindcss-animate": "1.0.7",
-    "viem": "2.31.0",
+    "viem": "2.40.0",
     "wagmi": "2.13.5"
   },
   "devDependencies": {
@@ -66,7 +69,7 @@
       "wagmi": "2.13.5",
       "@wagmi/core": "2.15.2",
       "@wagmi/connectors": "5.7.5",
-      "viem": "2.31.0"
+      "viem": "2.40.0"
     }
   }
 }

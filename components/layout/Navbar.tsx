@@ -14,7 +14,6 @@ const NAV: { href: string; label: string }[] = [
   { href: '/liquidity', label: 'Liquidity' },
   { href: '/reward', label: 'Reward' },
   { href: '/dashboard', label: 'Dashboard' },
-  { href: '/faucet', label: 'Faucet' },
 ];
 
 export function Navbar() {

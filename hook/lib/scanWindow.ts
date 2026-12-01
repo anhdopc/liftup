@@ -1,4 +1,4 @@
-// Single source of truth for log-scan window sizing on Arc Testnet.
+// Single source of truth for log-scan window sizing on Arc Mainnet.
 //
 // Why this exists
 //   Every stats hook (useRewardsDistributed, useVolume24h, useTopLps,
@@ -33,7 +33,7 @@
 import { type PublicClient } from 'viem';
 
 /** First block at or BEFORE the LiftupFactory deploy. Update on redeploy. */
-export const DEPLOY_BLOCK_FLOOR = 42_750_000n;
+export const DEPLOY_BLOCK_FLOOR = 34_005_000n;
 
 /** Per-chunk window size for eth_getLogs. 9 500 blocks fits Arc RPC limits. */
 export const CHUNK_BLOCKS = 9_500n;

@@ -23,8 +23,7 @@ export function PartnerCTA() {
             <p className="mt-4 text-sm text-ink-muted">
               We&apos;ll co-promote any aggregator that lists LiftUp Pool as a
               routing source on Arc — protocol-level partnerships only. Reach
-              out and we&apos;ll wire you into the next testnet snapshot +
-              mainnet launch list.
+              out and we&apos;ll add you to our integrations list.
             </p>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2">

@@ -3,11 +3,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { usePublicClient } from 'wagmi';
 import { parseAbiItem, formatUnits, type Log, type PublicClient } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import {
   LIFTUP_FACTORY,
   LIFTUP_ROUTER,
-  LIFTUP_REWARD_DISTRIBUTOR,
+  LIFTUP_LIFT_ENGINE,
 } from '@/lib/liftupAmm';
 import { DEPLOYED_PAIRS, DEPLOYED_PAIR_ADDRESSES } from '@/lib/pools';
 import {
@@ -154,7 +154,7 @@ async function scanTopLps(args: ScanArgs): Promise<TopLp[]> {
     DEAD,
     LIFTUP_FACTORY.toLowerCase(),
     LIFTUP_ROUTER.toLowerCase(),
-    LIFTUP_REWARD_DISTRIBUTOR.toLowerCase(),
+    LIFTUP_LIFT_ENGINE.toLowerCase(),
     ...DEPLOYED_PAIR_ADDRESSES.map((a) => a.toLowerCase()),
   ]);
   const eligible = [...candidates].filter((a) => !infra.has(a));
@@ -212,7 +212,7 @@ export function useTopLps(options?: Options): {
   // Undefined chunks → scanTopLps auto-sizes via computeAllTimeChunks.
   const chunks = options?.chunks;
   const limit = options?.limit ?? 10;
-  const client = usePublicClient({ chainId: arcTestnet.id }) as
+  const client = usePublicClient({ chainId: arcMainnet.id }) as
     | PublicClient
     | undefined;
 

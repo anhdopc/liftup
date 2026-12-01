@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSwitchChain } from 'wagmi';
 import { toHex } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 
 interface EthereumProvider {
   request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
@@ -75,7 +75,7 @@ export function useAddArcNetwork(currentChainId?: number) {
   }, []);
 
   useEffect(() => {
-    if (currentChainId === arcTestnet.id) {
+    if (currentChainId === arcMainnet.id) {
       setChainState('on-arc');
       persist('on-arc');
     }
@@ -87,7 +87,7 @@ export function useAddArcNetwork(currentChainId?: number) {
     setIsPending(true);
 
     const provider = detectMetaMask();
-    const chainIdHex = toHex(arcTestnet.id);
+    const chainIdHex = toHex(arcMainnet.id);
 
     // Path A — injected provider (MetaMask extension). Raw RPC, like arcapis.
     if (provider) {
@@ -117,10 +117,10 @@ export function useAddArcNetwork(currentChainId?: number) {
               params: [
                 {
                   chainId: chainIdHex,
-                  chainName: arcTestnet.name,
-                  nativeCurrency: arcTestnet.nativeCurrency,
-                  rpcUrls: [...arcTestnet.rpcUrls.default.http],
-                  blockExplorerUrls: [arcTestnet.blockExplorers.default.url],
+                  chainName: arcMainnet.name,
+                  nativeCurrency: arcMainnet.nativeCurrency,
+                  rpcUrls: [...arcMainnet.rpcUrls.default.http],
+                  blockExplorerUrls: [arcMainnet.blockExplorers.default.url],
                 },
               ],
             });
@@ -138,7 +138,7 @@ export function useAddArcNetwork(currentChainId?: number) {
               setError('You rejected the add network request.');
             } else {
               setChainState('error');
-              setError(ae?.message ?? 'Could not add Arc Testnet.');
+              setError(ae?.message ?? 'Could not add Arc Mainnet.');
             }
           }
         } else if (code === 4001 || /reject/i.test(msg)) {
@@ -158,7 +158,7 @@ export function useAddArcNetwork(currentChainId?: number) {
 
     // Path B — no injected provider (mobile WalletConnect). Use wagmi.
     try {
-      await switchChainAsync({ chainId: arcTestnet.id });
+      await switchChainAsync({ chainId: arcMainnet.id });
       setChainState('on-arc');
       persist('on-arc');
     } catch (err) {

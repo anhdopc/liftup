@@ -14,7 +14,7 @@ import { ChainDialog } from './ChainDialog';
 
 const ARC = BRIDGE_CHAINS.find((c) => c.isArc)!;
 const DEFAULT_SOURCE = BRIDGE_CHAINS.find(
-  (c) => c.bridgeChain === 'Ethereum_Sepolia',
+  (c) => c.bridgeChain === 'Ethereum',
 )!;
 
 export function BridgeCard() {

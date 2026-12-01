@@ -8,7 +8,7 @@ import {
   useWriteContract,
 } from 'wagmi';
 import { erc20Abi, parseUnits } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import { LIFTUP_ROUTER, liftupRouterAbi } from '@/lib/liftupAmm';
 
 export type AddLiquidityStep =
@@ -47,7 +47,7 @@ export function useAddLiquidity({
   const { writeContractAsync, data: txHash, reset: resetWrite } = useWriteContract();
   const { isSuccess: txSuccess, isError: txError } = useWaitForTransactionReceipt({
     hash: txHash,
-    chainId: arcTestnet.id,
+    chainId: arcMainnet.id,
     query: { enabled: !!txHash },
   });
 
@@ -59,14 +59,14 @@ export function useAddLiquidity({
             abi: erc20Abi,
             functionName: 'allowance' as const,
             args: [address, LIFTUP_ROUTER] as const,
-            chainId: arcTestnet.id,
+            chainId: arcMainnet.id,
           },
           {
             address: tokenB,
             abi: erc20Abi,
             functionName: 'allowance' as const,
             args: [address, LIFTUP_ROUTER] as const,
-            chainId: arcTestnet.id,
+            chainId: arcMainnet.id,
           },
         ] as const)
       : [],
@@ -98,7 +98,7 @@ export function useAddLiquidity({
           abi: erc20Abi,
           functionName: 'approve',
           args: [LIFTUP_ROUTER, amount],
-          chainId: arcTestnet.id,
+          chainId: arcMainnet.id,
         });
       } catch (err) {
         setStep('error');
@@ -118,7 +118,7 @@ export function useAddLiquidity({
           abi: erc20Abi,
           functionName: 'approve',
           args: [LIFTUP_ROUTER, amount],
-          chainId: arcTestnet.id,
+          chainId: arcMainnet.id,
         });
       } catch (err) {
         setStep('error');
@@ -156,7 +156,7 @@ export function useAddLiquidity({
           abi: liftupRouterAbi,
           functionName: 'addLiquidity',
           args: [tokenA, tokenB, aWei, bWei, minA, minB, address, deadline],
-          chainId: arcTestnet.id,
+          chainId: arcMainnet.id,
         });
       } catch (err) {
         setStep('error');

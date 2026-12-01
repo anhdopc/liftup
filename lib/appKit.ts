@@ -3,14 +3,14 @@ import { WagmiAdapter } from '@reown/appkit-adapter-wagmi';
 import type { AppKitNetwork } from '@reown/appkit/networks';
 import { arbitrum, base, mainnet, optimism, polygon } from '@reown/appkit/networks';
 import { cookieStorage, createStorage } from 'wagmi';
-import { arcTestnet } from './chains';
+import { arcMainnet } from './chains';
 
 export const projectId =
   process.env.NEXT_PUBLIC_REOWN_PROJECT_ID || 'YOUR_REOWN_PROJECT_ID';
 
-// Arc testnet first → it is the default selected chain in the wallet picker.
+// Arc first → it is the default selected chain in the wallet picker.
 export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [
-  arcTestnet,
+  arcMainnet,
   mainnet,
   arbitrum,
   optimism,
@@ -42,7 +42,7 @@ export function initAppKit() {
     adapters: [wagmiAdapter],
     projectId,
     networks,
-    defaultNetwork: arcTestnet,
+    defaultNetwork: arcMainnet,
     metadata,
     features: {
       analytics: false,

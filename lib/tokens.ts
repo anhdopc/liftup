@@ -1,5 +1,5 @@
 /**
- * Tokens verified on Arc Testnet. Stablecoin-first pair set.
+ * Tokens verified on Arc Mainnet. Stablecoin-first pair set.
  *
  * USDC is the native gas token on Arc and also has a 6-decimal ERC-20
  * wrapper at a fixed precompile address (used for router calls). EURC is
@@ -38,18 +38,15 @@ export const USDC_ON_ARC: `0x${string}` = getAddress(
   '0x3600000000000000000000000000000000000000',
 );
 
-// EURC on Arc Testnet — 6-decimal ERC-20. Source: docs.arc.io/arc/references/contract-addresses
+// EURC on Arc Mainnet — 6-decimal ERC-20. Source: docs.arc.io/arc/references/contract-addresses
 export const EURC_ON_ARC: `0x${string}` = getAddress(
-  '0x89b50855aa3be2f677cd6303cec089b5f319d72a',
+  '0xbef5f6d51cb62b58e6a8f77868681825c6fe21c1',
 );
 
-// cirBTC ("Circle Wrapped Bitcoin") on Arc Testnet — 8-decimal ERC-20.
-// Source: Circle faucet (https://faucet.circle.com) + on-chain verified
-// via testnet.arcscan.app/token/0xf0C4a4CE82A5746AbAAd9425360Ab04fbBA432BF.
-// LiftUp has no native LP for cirBTC pairs yet, so swap routing falls
-// through to Circle App Kit (see PoolRow's deployed=false handling).
+// cirBTC ("Circle Wrapped Bitcoin") on Arc Mainnet — 8-decimal ERC-20.
+// Source: docs.arc.io/arc/references/contract-addresses (Wrapped assets).
 export const CIRBTC_ON_ARC: `0x${string}` = getAddress(
-  '0xf0c4a4ce82a5746abaad9425360ab04fbba432bf',
+  '0x171a4217b86a807a64eb94757db6849fb4bdbaa0',
 );
 
 export const ARC_TOKENS: Token[] = [
@@ -76,7 +73,7 @@ export const ARC_TOKENS: Token[] = [
   {
     symbol: 'cirBTC',
     name: 'Circle Wrapped Bitcoin',
-    decimals: 8, // verified on-chain at 0xf0C4a4CE82A5746AbAAd9425360Ab04fbBA432BF
+    decimals: 8, // verified on-chain at 0x171A4217b86A807A64eB94757Db6849fb4bDbAA0
     address: CIRBTC_ON_ARC,
     logo: '/assets/tokens/cirbtc.png',
     gradient: ['#3FA9F5', '#8B5CF6'],

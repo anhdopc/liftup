@@ -3,12 +3,12 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { BackgroundOrbs } from '@/components/magic/BackgroundOrbs';
 import { Container } from '@/components/common/Container';
-import { PoolsClient } from '@/components/features/pools/PoolsClient';
+import { VaultsClient } from '@/components/features/pools/VaultsClient';
 
 export const metadata: Metadata = {
   title: 'Pools',
   description:
-    'Provide USDC + EURC liquidity to the LiftUp pool on Arc Testnet. Every 0.05% swap fee flows to the on-chain RewardDistributor for daily / weekly / monthly LP draws.',
+    'Lending vaults live on Arc Mainnet — Morpho, Veda and more — with current APY and deposits from Circle Earn Kit.',
 };
 
 export default function PoolsPage() {
@@ -18,7 +18,7 @@ export default function PoolsPage() {
       <Navbar />
       <main className="pt-28 pb-24">
         <Container>
-          <PoolsClient />
+          <VaultsClient />
         </Container>
       </main>
       <Footer />

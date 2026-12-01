@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { useReadContracts } from 'wagmi';
 import { formatUnits } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import { liftupPairAbi } from '@/lib/liftupAmm';
 import { DEPLOYED_PAIRS, LIFTUP_POOLS } from '@/lib/pools';
 
@@ -41,13 +41,13 @@ export function useLandingStats(): LandingStats {
         address: p.pair,
         abi: liftupPairAbi,
         functionName: 'getReserves',
-        chainId: arcTestnet.id,
+        chainId: arcMainnet.id,
       });
       reads.push({
         address: p.pair,
         abi: liftupPairAbi,
         functionName: 'token0',
-        chainId: arcTestnet.id,
+        chainId: arcMainnet.id,
       });
     }
     return reads;

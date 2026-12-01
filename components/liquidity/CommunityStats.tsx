@@ -12,7 +12,7 @@ import {
   ExternalLink,
   Droplets,
 } from 'lucide-react';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import { formatNumber, formatCompact, shortenAddress } from '@/lib/utils';
 import { useLandingStats } from '@/hook/useLandingStats';
 import { useActiveUsers } from '@/hook/useActiveUsers';
@@ -103,7 +103,7 @@ export function CommunityStats() {
           </h2>
           <p className="mt-4 text-ink-muted">
             Every swap, every LP add, every distribution — surfaced from the
-            same event logs anyone can read on ArcScan. No private dashboards,
+            same event logs anyone can read on the Arc explorer. No private dashboards,
             no hidden APR.
           </p>
         </div>
@@ -402,13 +402,13 @@ function WinnersTable({
               </td>
               <td className="py-3 pl-2 pr-5 text-right">
                 <Link
-                  href={`${arcTestnet.blockExplorers.default.url}/tx/${r.lastTxHash}`}
+                  href={`${arcMainnet.blockExplorers.default.url}/tx/${r.lastTxHash}`}
                   target="_blank"
                   rel="noreferrer noopener"
                   className="inline-flex items-center gap-1 rounded-md border border-border bg-bg-base/40 px-2 py-1 text-[11px] text-ink-muted hover:border-brand-400/30 hover:text-ink"
                 >
                   <ExternalLink size={10} />
-                  ArcScan
+                  Explorer
                 </Link>
               </td>
             </tr>
@@ -450,13 +450,13 @@ function Footnote({ text }: { text: string }) {
 function ArcScanLink({ address }: { address: `0x${string}` }) {
   return (
     <Link
-      href={`${arcTestnet.blockExplorers.default.url}/address/${address}`}
+      href={`${arcMainnet.blockExplorers.default.url}/address/${address}`}
       target="_blank"
       rel="noreferrer noopener"
       className="inline-flex items-center gap-1 rounded-md border border-border bg-bg-base/40 px-2 py-1 text-[11px] text-ink-muted hover:border-brand-400/30 hover:text-ink"
     >
       <ExternalLink size={10} />
-      ArcScan
+      Explorer
     </Link>
   );
 }

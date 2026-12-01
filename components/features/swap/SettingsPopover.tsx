@@ -148,7 +148,7 @@ export function SettingsPopover({
             <p className="mt-2 text-[11px] leading-snug text-ink-subtle">
               {routePref === 'liftup-only'
                 ? 'Routes through LiftupPair. Counts toward your loyalty weight (24 recipients/day equal odds + weekly/monthly volume-weighted).'
-                : 'Routes through Circle App Kit. 0.10% LiftUp fee still funds the RewardDistributor, but the swap does NOT count toward your loyalty weight.'}
+                : 'Routes through Circle App Kit. 0.10% LiftUp fee still funds the LiftEngine, but the swap does NOT count toward your loyalty weight.'}
             </p>
           </div>
         </div>

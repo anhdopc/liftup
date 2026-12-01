@@ -2,7 +2,7 @@
 
 import { ExternalLink, Star } from 'lucide-react';
 import Link from 'next/link';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import { cn, formatNumber } from '@/lib/utils';
 import { TokenIcon } from '@/components/features/swap/TokenIcon';
 import { usePoolStats } from '@/hook/usePoolStats';
@@ -48,7 +48,7 @@ export function PoolRow({
     queueMicrotask(() => onStatsLoaded({ pool, hasPosition }));
   }
 
-  const explorer = `${arcTestnet.blockExplorers.default.url}/address/${pool.pair}`;
+  const explorer = `${arcMainnet.blockExplorers.default.url}/address/${pool.pair}`;
 
   return (
     <div className="grid grid-cols-[2fr_1fr_1fr_1.4fr_minmax(180px,1.4fr)] items-center gap-4 rounded-2xl border border-border bg-bg-surface/40 px-4 py-3 backdrop-blur transition-colors hover:border-brand-400/30">
@@ -82,7 +82,7 @@ export function PoolRow({
           </div>
           <div className="text-[11px] text-ink-subtle">
             {deployed
-              ? `${(pool.feeBps / 100).toFixed(2)}% LP fee · Arc Testnet`
+              ? `${(pool.feeBps / 100).toFixed(2)}% LP fee · Arc Mainnet`
               : 'No LiftUp pool yet · swaps route through Circle App Kit'}
           </div>
         </div>
@@ -167,7 +167,7 @@ export function PoolRow({
             target="_blank"
             rel="noreferrer noopener"
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-ink-subtle hover:text-brand-400"
-            aria-label="View on ArcScan"
+            aria-label="View on Arc Explorer"
           >
             <ExternalLink size={13} />
           </Link>

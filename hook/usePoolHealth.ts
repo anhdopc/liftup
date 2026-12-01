@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { usePublicClient } from 'wagmi';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import {
   LIFTUP_ROUTER,
   LIFTUP_PAIR_USDC_EURC,
@@ -182,7 +182,7 @@ export function pairIdForTokens(symA: string, symB: string): PoolPairId | null {
 }
 
 export function usePoolHealth(pairId: PoolPairId = 'USDC-EURC'): PoolHealth {
-  const client = usePublicClient({ chainId: arcTestnet.id });
+  const client = usePublicClient({ chainId: arcMainnet.id });
   const [state, setState] = useState<PoolHealth>({
     pairId,
     healthy: true,

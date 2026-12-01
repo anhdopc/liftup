@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Phase-2 mock — estimates the gas cost of a swap on Arc Testnet,
+ * Phase-2 mock — estimates the gas cost of a swap on Arc Mainnet,
  * paid in USDC because USDC is the native gas token on Arc.
  *
  * Phase 3 replacement (real implementation):

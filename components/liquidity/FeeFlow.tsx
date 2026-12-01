@@ -35,7 +35,7 @@ export function FeeFlow() {
               tone="ink"
               title="Every swap fee"
               value="100%"
-              sub="0.05% LP fee on USDC / EURC / cirBTC swaps. 100% skims to the RewardDistributor on every trade."
+              sub="0.05% LP fee on USDC / EURC / cirBTC swaps. 100% skims to the LiftEngine on every trade."
               wide
             />
           </Row>

@@ -2,19 +2,19 @@
 
 import { useState } from 'react';
 import { Copy, CheckCircle2, ShieldCheck, ExternalLink } from 'lucide-react';
-import { arcTestnet } from '@/lib/chains';
-import { LIFTUP_REWARD_DISTRIBUTOR } from '@/lib/liftupAmm';
+import { arcMainnet } from '@/lib/chains';
+import { LIFTUP_LIFT_ENGINE } from '@/lib/liftupAmm';
 import { shortenAddress } from '@/lib/utils';
 
 /**
- * The on-chain RewardDistributor holds every protocol fee — 0.05% LP
+ * The on-chain LiftEngine holds every protocol fee — 0.05% LP
  * fee from LiftupPair plus the 10 bps LiftUp surcharge that Circle
  * App Kit routes through customFee. The 10 / 31.5 / 31.5 / 22.5 / 4.5
  * split is hardcoded as contract constants, so no owner action can
  * change the allocation.
  */
-const TREASURY_ADDR = LIFTUP_REWARD_DISTRIBUTOR;
-const EXPLORER_URL = `${arcTestnet.blockExplorers.default.url}/address/${TREASURY_ADDR}`;
+const TREASURY_ADDR = LIFTUP_LIFT_ENGINE;
+const EXPLORER_URL = `${arcMainnet.blockExplorers.default.url}/address/${TREASURY_ADDR}`;
 
 export function TreasuryCard() {
   const [copied, setCopied] = useState(false);
@@ -40,9 +40,9 @@ export function TreasuryCard() {
             Public contract. <span className="text-gradient-lift">Public math.</span>
           </h2>
           <p className="mt-4 text-ink-muted">
-            All protocol fees flow into a single on-chain RewardDistributor.
+            All protocol fees flow into a single on-chain LiftEngine.
             Splits are constants in the contract — owner CANNOT change them.
-            Every inflow and outflow is verifiable on ArcScan.
+            Every inflow and outflow is verifiable on the Arc explorer.
           </p>
         </div>
 
@@ -55,10 +55,10 @@ export function TreasuryCard() {
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs uppercase tracking-[0.16em] text-ink-subtle">
-                    RewardDistributor
+                    LiftEngine
                   </span>
                   <span className="rounded-full border border-brand-400/30 bg-brand-500/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.16em] text-brand-400">
-                    Live · Arc Testnet
+                    Live · Arc Mainnet
                   </span>
                 </div>
                 <div className="mt-1 font-mono text-sm text-ink sm:text-base">
@@ -93,7 +93,7 @@ export function TreasuryCard() {
                 className="inline-flex items-center gap-2 rounded-xl border border-border bg-bg-base/60 px-3 py-2 text-xs text-ink-muted transition-colors hover:border-brand-400/40 hover:text-ink"
               >
                 <ExternalLink size={14} />
-                View on ArcScan
+                View on Arc Explorer
               </a>
             </div>
           </div>

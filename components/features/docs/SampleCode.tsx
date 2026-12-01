@@ -8,8 +8,8 @@ const READ_RESERVES = `// Read live reserves from a LiftupPair (viem)
 import { createPublicClient, http } from 'viem';
 
 const client = createPublicClient({
-  chain: { id: 5042002, name: 'Arc Testnet' },
-  transport: http('https://rpc.testnet.arc.network'),
+  chain: { id: 5042, name: 'Arc Mainnet' },
+  transport: http('https://rpc.mainnet.arc.io'),
 });
 
 const reserves = await client.readContract({
@@ -98,9 +98,9 @@ event Burn(
 event Sync(uint112 reserve0, uint112 reserve1);
 event Transfer(address indexed from, address indexed to, uint256 value);
 
-// Bonus: LiftupRewardDistributor's Distributed event for indexing winners
-event Distributed(
-  bytes32 indexed bucket,    // "daily" / "weekly" / "monthly" / "bonus"
+// Bonus: LiftEngine's Accrued event for indexing rewards
+event Accrued(
+  bytes32 indexed cadence,   // "trader-instant" / "lp-daily" / "lp-weekly" / ...
   address indexed token,
   address indexed recipient,
   uint256 amount

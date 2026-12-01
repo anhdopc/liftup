@@ -7,7 +7,7 @@ import { SwapCard } from '@/components/features/swap/SwapCard';
 
 export const metadata: Metadata = {
   title: 'Swap',
-  description: 'Swap tokens on Arc Testnet with LiftUp Money — USDC-native gas, sub-second finality.',
+  description: 'Swap tokens on Arc Mainnet with LiftUp Money — USDC-native gas, sub-second finality.',
 };
 
 export default function SwapPage() {

@@ -9,8 +9,8 @@ import {
   type Log,
   type PublicClient,
 } from 'viem';
-import { arcTestnet } from '@/lib/chains';
-import { LIFTUP_REWARD_DISTRIBUTOR } from '@/lib/liftupAmm';
+import { arcMainnet } from '@/lib/chains';
+import { LIFTUP_LIFT_ENGINE } from '@/lib/liftupAmm';
 import { USDC_ON_ARC, EURC_ON_ARC } from '@/lib/tokens';
 import {
   DEPLOY_BLOCK_FLOOR,
@@ -19,8 +19,9 @@ import {
   measureBlockTime,
 } from './lib/scanWindow';
 
+// LiftEngine credits rewards via Accrued; `cadence` is e.g. "lp-daily".
 const DISTRIBUTED_EVENT = parseAbiItem(
-  'event Distributed(bytes32 indexed bucket, address indexed token, address indexed recipient, uint256 amount)',
+  'event Accrued(bytes32 indexed cadence, address indexed token, address indexed recipient, uint256 amount)',
 );
 
 const TOKEN_DECIMALS = 6;
@@ -90,13 +91,13 @@ async function scanRewardsDistributed(
     attempted++;
     try {
       const evs = (await client.getLogs({
-        address: LIFTUP_REWARD_DISTRIBUTOR,
+        address: LIFTUP_LIFT_ENGINE,
         event: DISTRIBUTED_EVENT,
         fromBlock,
         toBlock,
       })) as (Log & {
         args: {
-          bucket: `0x${string}`;
+          cadence: `0x${string}`;
           token: `0x${string}`;
           recipient: `0x${string}`;
           amount: bigint;
@@ -110,7 +111,7 @@ async function scanRewardsDistributed(
         const amt = parseFloat(formatUnits(e.args.amount, TOKEN_DECIMALS));
         total += amt;
         all.push({
-          bucket: decodeBucket(e.args.bucket),
+          bucket: decodeBucket(e.args.cadence),
           token: tokenLabel,
           recipient: e.args.recipient,
           amount: amt,
@@ -215,7 +216,7 @@ export function useRewardsDistributed(options?: Options): {
   // to the full deploy-to-latest range via computeAllTimeChunks.
   const chunks = options?.chunks;
   const recentLimit = options?.recentLimit ?? 15;
-  const client = usePublicClient({ chainId: arcTestnet.id }) as
+  const client = usePublicClient({ chainId: arcMainnet.id }) as
     | PublicClient
     | undefined;
 
@@ -240,10 +241,10 @@ export function useRewardsDistributed(options?: Options): {
 
 function decodeBucket(raw: `0x${string}`): WinnerBucket {
   try {
-    const s = hexToString(raw, { size: 32 }).replace(/ +$/, '');
-    if (s === 'daily' || s === 'weekly' || s === 'monthly' || s === 'bonus' || s === 'growth') {
-      return s;
-    }
+    const s = hexToString(raw, { size: 32 }).replace(/\0+$/, '');
+    if (s === 'trader-instant' || s === 'lp-daily') return 'daily';
+    if (s === 'trader-weekly' || s === 'lp-weekly') return 'weekly';
+    if (s === 'trader-monthly' || s === 'lp-monthly') return 'monthly';
     return 'unknown';
   } catch {
     return 'unknown';

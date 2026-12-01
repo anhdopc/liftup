@@ -29,7 +29,7 @@ export function LiquidityHero() {
           <p className="mt-6 max-w-2xl text-balance text-base text-ink-muted sm:text-lg">
             LiftUp turns every swap fee into transparent yield. 100% of the
             0.05% LP fee skims out of the pool into the on-chain
-            RewardDistributor — 10% funds growth, 90% flows back to traders
+            LiftEngine — 10% funds growth, 90% flows back to traders
             and liquidity providers through three on-chain reward pools.
           </p>
 

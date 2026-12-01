@@ -18,7 +18,6 @@ const COLS: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: 'Docs', href: '/docs' },
       { label: 'Brand kit', href: '/brand' },
-      { label: 'Faucet', href: '/faucet' },
     ],
   },
   {

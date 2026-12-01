@@ -54,7 +54,7 @@ export function PoolsClient() {
         <h1 className="font-display text-xl font-semibold tracking-tight">Pools</h1>
         <p className="text-xs text-ink-muted">
           Provide stablecoin liquidity · 100% of the{' '}
-          <span className="text-brand-400">0.05%</span> swap fee flows to the on-chain RewardDistributor
+          <span className="text-brand-400">0.05%</span> swap fee flows to the on-chain LiftEngine
         </p>
       </div>
 
@@ -73,7 +73,7 @@ export function PoolsClient() {
               Adding liquidity here → you&apos;re in the LP reward tier system
             </div>
             <p className="text-xs text-ink-muted">
-              0.05% swap fee → on-chain RewardDistributor → daily / weekly /
+              0.05% swap fee → on-chain LiftEngine → daily / weekly /
               monthly LP loyalty-weighted distributions. Your share of{' '}
               <span className="text-brand-400">90%</span> of protocol fees is
               weighted by your conviction tier and tenure.

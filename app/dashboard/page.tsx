@@ -8,7 +8,7 @@ import { DashboardClient } from '@/components/features/dashboard/DashboardClient
 export const metadata: Metadata = {
   title: 'Dashboard',
   description:
-    'Your LiftUp wallet, LP positions, and recent on-chain activity on Arc Testnet.',
+    'Your LiftUp wallet, LP positions, and recent on-chain activity on Arc Mainnet.',
 };
 
 export default function DashboardPage() {
@@ -23,7 +23,7 @@ export default function DashboardPage() {
               Dashboard
             </h1>
             <p className="text-xs text-ink-muted">
-              Wallet · positions · recent swaps on Arc Testnet
+              Wallet · positions · recent swaps on Arc Mainnet
             </p>
           </div>
 

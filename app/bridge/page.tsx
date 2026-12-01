@@ -8,7 +8,7 @@ import { BridgeCard } from '@/components/features/bridge/BridgeCard';
 export const metadata: Metadata = {
   title: 'Bridge',
   description:
-    'Bridge USDC into and out of Arc Testnet using Circle CCTP (Cross-Chain Transfer Protocol).',
+    'Bridge USDC into and out of Arc Mainnet using Circle CCTP (Cross-Chain Transfer Protocol).',
 };
 
 export default function BridgePage() {

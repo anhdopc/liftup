@@ -1,8 +1,8 @@
 /**
- * LiftUp's own Uniswap-V2-style AMM on Arc Testnet.
+ * LiftUp's own Uniswap-V2-style AMM on Arc Mainnet.
  *
  * Phase 2 deployment — LP fee is now 0.05% and 100% of every swap fee
- * skims to the RewardDistributor (factory.feeTo) instead of compounding
+ * skims to the LiftEngine (factory.feeTo) instead of compounding
  * back into the pool. If contracts are redeployed, update these here
  * AND in public/arc-contracts.json (which is the source of truth the
  * deploy script writes).
@@ -15,22 +15,23 @@
 import { getAddress } from 'viem';
 
 export const LIFTUP_FACTORY: `0x${string}` = getAddress(
-  '0xAA0515809191F1BBFcD6F4f4F52Aa4D0a120F7fB',
+  '0xFFd4784f853F419489055b138C5697F86D30514f',
 );
 export const LIFTUP_ROUTER: `0x${string}` = getAddress(
-  '0x9bAca4056C278bA4f45bDd80B539322a1238c240',
+  '0x4762bCc714DB7Ad5Af9c8ADb8CBF3Dd3f232197E',
 );
-export const LIFTUP_REWARD_DISTRIBUTOR: `0x${string}` = getAddress(
-  '0x1300c7F9F204Cf6F55192B809bD6F667acf80497',
+// factory.feeTo — receives 100% of pair fees and the App Kit customFee.
+export const LIFTUP_LIFT_ENGINE: `0x${string}` = getAddress(
+  '0x5748BA153491A1fcBF051e9E2a588a3914F08E16',
 );
 export const LIFTUP_PAIR_USDC_EURC: `0x${string}` = getAddress(
-  '0xc36B6B7f9F35A145E2E34c9452E99E57379aEBfF',
+  '0xded0DBd6122ab0ACBD7f0ceB1E06cC4795518ed3',
 );
 export const LIFTUP_PAIR_USDC_CIRBTC: `0x${string}` = getAddress(
-  '0x5A15E9bcF7f18B4A0F93739d9C9035c4D6Bfa9C5',
+  '0x1f7a10160559dC6577c3f94Cc98044c6D5B16d4E',
 );
 export const LIFTUP_PAIR_EURC_CIRBTC: `0x${string}` = getAddress(
-  '0xd86D2d75e5b21727F585b4CDdF631d6b9A4655f5',
+  '0x68E54CB12a7380dCcCe5427cB8D29BC4B2762f96',
 );
 
 export const ZERO_ADDRESS: `0x${string}` =
@@ -174,5 +175,25 @@ export const liftupPairAbi = [
     inputs: [],
     outputs: [{ name: '', type: 'uint256' }],
     stateMutability: 'view',
+  },
+] as const;
+
+export const liftEngineAbi = [
+  {
+    type: 'function',
+    name: 'pendingFor',
+    inputs: [
+      { name: 'user', type: 'address' },
+      { name: 'tokens', type: 'address[]' },
+    ],
+    outputs: [{ name: 'amounts', type: 'uint256[]' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    name: 'claim',
+    inputs: [{ name: 'tokens', type: 'address[]' }],
+    outputs: [],
+    stateMutability: 'nonpayable',
   },
 ] as const;

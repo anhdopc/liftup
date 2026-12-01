@@ -3,8 +3,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { usePublicClient } from 'wagmi';
 import { parseAbiItem, formatUnits, type Log, type PublicClient } from 'viem';
-import { arcTestnet } from '@/lib/chains';
-import { LIFTUP_REWARD_DISTRIBUTOR } from '@/lib/liftupAmm';
+import { arcMainnet } from '@/lib/chains';
+import { LIFTUP_LIFT_ENGINE } from '@/lib/liftupAmm';
 import { USDC_ON_ARC, EURC_ON_ARC, CIRBTC_ON_ARC, findToken } from '@/lib/tokens';
 import {
   DEPLOYED_PAIR_ADDRESSES,
@@ -70,7 +70,7 @@ interface ScanArgs {
 async function scanVolume(args: ScanArgs): Promise<number> {
   const { client, pairs, includeCircle, allTime } = args;
   const latest = await client.getBlockNumber();
-  const distributorLc = LIFTUP_REWARD_DISTRIBUTOR.toLowerCase();
+  const distributorLc = LIFTUP_LIFT_ENGINE.toLowerCase();
   const pairLcs = new Set(pairs.map((p) => p.toLowerCase()));
 
   let windowFloor: bigint;
@@ -108,27 +108,27 @@ async function scanVolume(args: ScanArgs): Promise<number> {
         }),
       ];
       if (includeCircle) {
-        // Circle App Kit's 10 bps customFee is sent to LIFTUP_REWARD_DISTRIBUTOR
+        // Circle App Kit's 10 bps customFee is sent to LIFTUP_LIFT_ENGINE
         // as USDC, EURC, or cirBTC (depending on what the user swapped).
         queries.push(
           client.getLogs({
             address: USDC_ON_ARC,
             event: TRANSFER_EVENT,
-            args: { to: LIFTUP_REWARD_DISTRIBUTOR },
+            args: { to: LIFTUP_LIFT_ENGINE },
             fromBlock: effectiveFrom,
             toBlock,
           }),
           client.getLogs({
             address: EURC_ON_ARC,
             event: TRANSFER_EVENT,
-            args: { to: LIFTUP_REWARD_DISTRIBUTOR },
+            args: { to: LIFTUP_LIFT_ENGINE },
             fromBlock: effectiveFrom,
             toBlock,
           }),
           client.getLogs({
             address: CIRBTC_ON_ARC,
             event: TRANSFER_EVENT,
-            args: { to: LIFTUP_REWARD_DISTRIBUTOR },
+            args: { to: LIFTUP_LIFT_ENGINE },
             fromBlock: effectiveFrom,
             toBlock,
           }),
@@ -212,7 +212,7 @@ export function useVolume24h(
 ): { volumeUsd: number; loading: boolean } {
   const includeCircle = options?.includeCircle ?? true;
   const allTime = options?.allTime ?? false;
-  const client = usePublicClient({ chainId: arcTestnet.id }) as
+  const client = usePublicClient({ chainId: arcMainnet.id }) as
     | PublicClient
     | undefined;
 

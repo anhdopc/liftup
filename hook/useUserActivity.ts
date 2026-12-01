@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePublicClient } from 'wagmi';
 import { parseAbiItem, formatUnits, type Log } from 'viem';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 
 const SWAP_EVENT = parseAbiItem(
   'event Swap(address indexed sender, uint256 amount0In, uint256 amount1In, uint256 amount0Out, uint256 amount1Out, address indexed to)',
@@ -68,7 +68,7 @@ export function useUserActivity(
   const chunks = options?.chunks ?? DEFAULT_CHUNKS;
   const max = options?.max ?? 15;
   const refreshKey = options?.refreshKey ?? 0;
-  const client = usePublicClient({ chainId: arcTestnet.id });
+  const client = usePublicClient({ chainId: arcMainnet.id });
 
   const [items, setItems] = useState<UserActivityEvent[]>([]);
   const [loading, setLoading] = useState(false);

@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import { Copy, CheckCircle2, ExternalLink } from 'lucide-react';
 import { Container } from '@/components/common/Container';
-import { arcTestnet } from '@/lib/chains';
+import { arcMainnet } from '@/lib/chains';
 import {
   LIFTUP_FACTORY,
   LIFTUP_ROUTER,
-  LIFTUP_REWARD_DISTRIBUTOR,
+  LIFTUP_LIFT_ENGINE,
   LIFTUP_PAIR_USDC_EURC,
   LIFTUP_PAIR_USDC_CIRBTC,
   LIFTUP_PAIR_EURC_CIRBTC,
@@ -32,9 +32,9 @@ const CORE_ROWS: Row[] = [
     note: 'V2 router · swapExactTokensForTokens, addLiquidity, removeLiquidity',
   },
   {
-    name: 'LiftupRewardDistributor',
-    address: LIFTUP_REWARD_DISTRIBUTOR,
-    note: 'Receives 100% of pool fees + Circle 10 bps surcharge · 5 buckets',
+    name: 'LiftEngine',
+    address: LIFTUP_LIFT_ENGINE,
+    note: 'Receives 100% of pool fees + Circle 10 bps surcharge · user-pulled claim()',
   },
   {
     name: 'LiftupPair (USDC/EURC)',
@@ -60,10 +60,10 @@ const TOKEN_ROWS: Row[] = [
 ];
 
 const NETWORK = {
-  name: 'Arc Testnet',
-  chainId: 5042002,
-  rpc: 'https://rpc.testnet.arc.network',
-  explorer: arcTestnet.blockExplorers.default.url,
+  name: 'Arc Mainnet',
+  chainId: 5042,
+  rpc: 'https://rpc.mainnet.arc.io',
+  explorer: arcMainnet.blockExplorers.default.url,
 };
 
 export function ContractsTable() {
@@ -73,7 +73,7 @@ export function ContractsTable() {
         <SectionHeader
           eyebrow="Contracts"
           title="Addresses & network"
-          sub="Everything is on Arc Testnet (chainId 5042002). Click an address to view on ArcScan."
+          sub="Everything is on Arc Mainnet (chainId 5042). Click an address to view on the Arc explorer."
         />
 
         {/* Network card */}
@@ -176,13 +176,13 @@ function ContractRow({ row, last }: { row: Row; last: boolean }) {
           )}
         </button>
         <a
-          href={`${arcTestnet.blockExplorers.default.url}/address/${row.address}`}
+          href={`${arcMainnet.blockExplorers.default.url}/address/${row.address}`}
           target="_blank"
           rel="noreferrer noopener"
           className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-bg-base/60 px-2.5 py-1.5 text-[11px] text-ink-muted transition-colors hover:border-brand-400/40 hover:text-ink"
         >
           <ExternalLink size={12} />
-          ArcScan
+          Explorer
         </a>
       </div>
     </div>

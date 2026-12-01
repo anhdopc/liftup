@@ -51,8 +51,7 @@ export function DocsHero() {
           <div className="mt-8 inline-flex items-center gap-2 text-xs text-ink-subtle">
             <ExternalLink size={12} />
             <span>
-              Testnet only for now — mainnet integration form opens with
-              the audited v1.1 release.
+              Live on Arc Mainnet.
             </span>
           </div>
         </motion.div>

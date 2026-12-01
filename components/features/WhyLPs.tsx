@@ -26,7 +26,7 @@ const PILLARS = [
     icon: Banknote,
     title: 'Real yield from real swap fees',
     desc:
-      '0.05% fee on every swap, 100% skims out of the pool into the on-chain RewardDistributor — 10% to growth, 90% back to swappers and LPs through loyalty-weighted reward distributions. Nothing minted, nothing inflated.',
+      '0.05% fee on every swap, 100% skims out of the pool into the on-chain LiftEngine — 10% to growth, 90% back to swappers and LPs through loyalty-weighted reward distributions. Nothing minted, nothing inflated.',
     badge: '90% to users',
   },
   {

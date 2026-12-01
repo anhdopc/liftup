@@ -11,6 +11,7 @@ import { useAddLiquidity } from '@/hook/useAddLiquidity';
 import { useTokenBalances } from '@/hook/useTokenBalances';
 import type { PoolStats } from '@/hook/usePoolStats';
 import type { PoolEntry } from '@/lib/pools';
+import { arcMainnet } from '@/lib/chains';
 
 export function AddLiquidityForm({
   pool,
@@ -311,12 +312,12 @@ export function AddLiquidityForm({
         <div className="rounded-xl border border-brand-400/30 bg-brand-500/[0.06] px-3.5 py-2.5 text-xs">
           <p className="font-medium text-brand-400">Liquidity added</p>
           <Link
-            href={`https://testnet.arcscan.app/tx/${txHash}`}
+            href={`${arcMainnet.blockExplorers.default.url}/tx/${txHash}`}
             target="_blank"
             rel="noreferrer noopener"
             className="mt-1 inline-block text-brand-400 hover:underline"
           >
-            View on ArcScan ↗
+            View on Arc Explorer ↗
           </Link>
           <button
             type="button"
