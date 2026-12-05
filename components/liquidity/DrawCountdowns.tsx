@@ -114,9 +114,11 @@ function formatRemaining(ms: number): { primary: string; secondary: string } {
 }
 
 export function DrawCountdowns() {
-  // Re-render every second so the timer ticks.
-  const [, force] = useState(0);
+  // Re-render every second so the timer ticks. The timer only renders
+  // after mount so server and client HTML match.
+  const [tick, force] = useState(0);
   useEffect(() => {
+    force(1);
     const id = window.setInterval(() => force((n) => n + 1), 1000);
     return () => window.clearInterval(id);
   }, []);
@@ -139,7 +141,7 @@ export function DrawCountdowns() {
 
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {DRAWS.map((d) => (
-            <DrawCard key={d.id} draw={d} />
+            <DrawCard key={d.id} draw={d} mounted={tick > 0} />
           ))}
         </div>
       </div>
@@ -147,9 +149,11 @@ export function DrawCountdowns() {
   );
 }
 
-function DrawCard({ draw }: { draw: Draw }) {
+function DrawCard({ draw, mounted }: { draw: Draw; mounted: boolean }) {
   const next = draw.nextAt();
-  const remaining = formatRemaining(next.getTime() - Date.now());
+  const remaining = mounted
+    ? formatRemaining(next.getTime() - Date.now())
+    : { primary: '—', secondary: '' };
   const Icon = draw.icon;
   const tone = {
     brand: {

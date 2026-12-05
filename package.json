@@ -16,6 +16,7 @@
     "seed:pool": "hardhat run scripts/seed-liquidity.js --network arcTestnet",
     "reward:distribute": "hardhat run scripts/distribute-rewards.js --network arcTestnet",
     "reward:sweep": "hardhat run scripts/sweep-growth.js --network arcTestnet",
+    "reward:engine": "hardhat run scripts/distribute-rewards-v2.js --network arcMainnet",
     "pool:rebalance": "hardhat run scripts/auto-rebalance.js --network arcTestnet",
     "pool:reseed": "hardhat run scripts/reseed-pool.js --network arcTestnet",
     "pool:repair": "hardhat run scripts/repair-cirbtc-pools.js --network arcTestnet",

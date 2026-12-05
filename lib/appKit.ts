@@ -4,6 +4,7 @@ import type { AppKitNetwork } from '@reown/appkit/networks';
 import { arbitrum, base, mainnet, optimism, polygon } from '@reown/appkit/networks';
 import { cookieStorage, createStorage } from 'wagmi';
 import { arcMainnet } from './chains';
+import { arcLogsTransport } from './arcLogsTransport';
 
 export const projectId =
   process.env.NEXT_PUBLIC_REOWN_PROJECT_ID || 'YOUR_REOWN_PROJECT_ID';
@@ -23,6 +24,14 @@ export const wagmiAdapter = new WagmiAdapter({
   ssr: true,
   projectId,
   networks,
+  transports: {
+    [arcMainnet.id]: arcLogsTransport([
+      ...arcMainnet.rpcUrls.default.http,
+      // Arc partner RPCs, used when the public endpoint rate-limits.
+      'https://arc.drpc.org',
+      'https://arc-rpc.publicnode.com',
+    ]),
+  },
 });
 
 export const wagmiConfig = wagmiAdapter.wagmiConfig;

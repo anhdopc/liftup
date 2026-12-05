@@ -30,9 +30,12 @@ const hre = require('hardhat');
 // ── Config ──────────────────────────────────────────────────────────
 
 const CURSOR_FILE = path.join(__dirname, '..', 'data', 'lift-engine-cursor.json');
-const ARC_AVG_BLOCK_SECONDS = 2;
 const CHUNK_BLOCKS = 9_500n;
-const DEPLOY_FLOOR = 42_750_000n;
+const MAINNET = hre.network.name === 'arcMainnet';
+const CONTRACTS_FILE = MAINNET ? 'arc-contracts.mainnet.json' : 'arc-contracts.json';
+const DEPLOY_FLOOR = MAINNET ? 34_005_000n : 42_750_000n;
+// Measured from chain in main() — Arc block time differs per network.
+let ARC_AVG_BLOCK_SECONDS = 2;
 
 // Bucket weights — match LiftEngine.sol constants.
 const TRADER_PATH_BPS = 6000;
@@ -49,7 +52,7 @@ const LP_DAILY_MIN_USD = 100;
 const LP_WEEKLY_MIN_USD = 100;
 const LP_MONTHLY_MIN_USD = 100;
 const LP_MONTHLY_MIN_HOLD_DAYS = 20;
-const LP_TRUST_GATE_BLOCKS = 43_200n;  // 24h on Arc
+let LP_TRUST_GATE_BLOCKS = 43_200n;  // 24h; recomputed in main()
 
 // Conviction tier — LP value USD → multiplier ×10000 for bps math.
 const TIER_BPS = (lpValueUsd) =>
@@ -86,7 +89,7 @@ function saveCursors(c) {
 }
 
 function loadAddresses() {
-  const p = path.join(__dirname, '..', 'public', 'arc-contracts.json');
+  const p = path.join(__dirname, '..', 'public', CONTRACTS_FILE);
   const j = JSON.parse(fs.readFileSync(p, 'utf8'));
   return {
     factory: j.LiftupFactory,
@@ -129,6 +132,18 @@ function toRaw(amountFloat, decimals) {
   return BigInt(intPart + fracPart.padEnd(decimals, '0').slice(0, decimals));
 }
 
+// Public Arc RPC rate-limits at ~1–2 req/s; back off and retry.
+async function withRetry(fn) {
+  for (let i = 0; ; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (i >= 5 || !/rate limit|too many requests|429/i.test(String(e?.message ?? e))) throw e;
+      await new Promise((r) => setTimeout(r, 1000 * 2 ** i));
+    }
+  }
+}
+
 async function scanLogsChunked(provider, addresses, eventTopic, fromBlock, toBlock) {
   const logs = [];
   let cursor = toBlock;
@@ -139,12 +154,12 @@ async function scanLogsChunked(provider, addresses, eventTopic, fromBlock, toBlo
     const effFrom = lower < fromBlock ? fromBlock : lower;
     attempted++;
     try {
-      const chunk = await provider.send('eth_getLogs', [{
+      const chunk = await withRetry(() => provider.send('eth_getLogs', [{
         fromBlock: '0x' + effFrom.toString(16),
         toBlock: '0x' + cursor.toString(16),
         address: Array.isArray(addresses) ? addresses : [addresses],
         topics: [eventTopic],
-      }]);
+      }]));
       logs.push(...chunk);
     } catch (e) {
       failed++;
@@ -183,11 +198,14 @@ async function modeTraderInstant(ctx) {
   const pools = poolEntries(addresses);
   const pairAddrs = pools.map((p) => p.addr);
 
-  // Default: process from the last cursor (or 6h ago on first run).
-  const fallback = latestBlock - BigInt(Math.floor(6 * 60 * 60 / ARC_AVG_BLOCK_SECONDS));
+  // Process from the last cursor. With no cursor, start from now: a lost
+  // cursor must never re-credit swaps that were already paid.
+  if (!cursors['trader-instant']) {
+    console.warn('[trader-instant] no cursor — starting from the current block');
+  }
   const lastBlock = cursors['trader-instant']
     ? BigInt(cursors['trader-instant'])
-    : (fallback < DEPLOY_FLOOR ? DEPLOY_FLOOR : fallback);
+    : latestBlock;
 
   console.log(`[trader-instant] scanning Swap events on ${pools.length} pairs`);
   console.log(`[trader-instant] blocks ${lastBlock} → ${latestBlock} (rate ${(INSTANT_CASHBACK_RATE * 100).toFixed(5)}%)`);
@@ -246,7 +264,7 @@ async function modeTraderInstant(ctx) {
   }
 
   cursors['trader-instant'] = latestBlock.toString();
-  saveCursors(cursors);
+  if (!dryRun) saveCursors(cursors);
 }
 
 // ────────────────────────────────────────────────────────────────────
@@ -391,7 +409,7 @@ async function modeLpCadence(ctx, label, opts) {
     const iface = new hre.ethers.Interface([
       'event Swap(address indexed sender, uint256 amount0In, uint256 amount1In, uint256 amount0Out, uint256 amount1Out, address indexed to)',
     ]);
-    const sevenDayBlocks = BigInt(7 * 86400 / ARC_AVG_BLOCK_SECONDS);
+    const sevenDayBlocks = BigInt(Math.floor(7 * 86400 / ARC_AVG_BLOCK_SECONDS));
     const from = latestBlock > sevenDayBlocks ? latestBlock - sevenDayBlocks : 0n;
     const fromClamped = from < DEPLOY_FLOOR ? DEPLOY_FLOOR : from;
     for (const ps of poolStates) {
@@ -652,7 +670,7 @@ async function main() {
 
   const addresses = loadAddresses();
   if (!addresses.liftEngine) {
-    throw new Error('LiftEngine address not in public/arc-contracts.json');
+    throw new Error(`LiftEngine address not in public/${CONTRACTS_FILE}`);
   }
 
   const [signer] = await hre.ethers.getSigners();
@@ -677,6 +695,14 @@ async function main() {
   const engine = new hre.ethers.Contract(addresses.liftEngine, engineAbi, signer);
   const provider = signer.provider;
   const latestBlock = BigInt(await provider.getBlockNumber());
+  const SAMPLE = 100_000;
+  const [head, past] = await Promise.all([
+    provider.getBlock(Number(latestBlock)),
+    provider.getBlock(Number(latestBlock) - SAMPLE),
+  ]);
+  ARC_AVG_BLOCK_SECONDS = (head.timestamp - past.timestamp) / SAMPLE;
+  LP_TRUST_GATE_BLOCKS = BigInt(Math.ceil(86_400 / ARC_AVG_BLOCK_SECONDS));
+  console.log(`Network: ${hre.network.name} · block time ${ARC_AVG_BLOCK_SECONDS.toFixed(3)}s`);
   const cursors = loadCursors();
   const ctx = { engine, provider, addresses, latestBlock, cursors, dryRun };
 
